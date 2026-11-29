@@ -198,6 +198,15 @@ A+ green*
     - Configure WiFi settings through the captive portal.
     - Access the web interface at `http://filaman.local` or the IP address.
 
+### Releases: changelog.json
+Every release needs an entry in `changelog.json` (repo root). FilaMan shows the file from the `main` branch as update notes.
+
+- Add changes continuously under the top `UNRELEASED` block, in both `de` and `en` (same number and order of entries).
+- Before tagging, rename that block's `version` to the version without `v` (e.g. `4.2.3`), set `date` (`YYYY-MM-DD`) and add a new empty `UNRELEASED` block above it.
+- Allowed `type` values: `feature`, `fix`, `improvement`, `change`, `breaking`, `security`, `removed`, `warning`.
+- Check: `python3 scripts/check_changelog.py v4.2.3`
+- The release workflow aborts if this check fails.
+
 ## Updates over WiFi (OTA)
 
 Registered devices fetch firmware updates directly from the FilaMan server, no cable needed.

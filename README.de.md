@@ -198,6 +198,15 @@ A+ grün*
     - Konfigurieren Sie die WiFi-Einstellungen über das Captive Portal.
     - Greifen Sie über `http://filaman.local` oder die IP-Adresse auf die Weboberfläche zu.
 
+### Releases: changelog.json
+Jedes Release braucht einen Eintrag in `changelog.json` (Repo-Root). FilaMan zeigt die Datei vom `main`-Branch als Update-Hinweise an.
+
+- Änderungen laufend im obersten Block `UNRELEASED` eintragen, in `de` und `en` (gleiche Anzahl und Reihenfolge).
+- Vor dem Tag `version` dieses Blocks in die Version ohne `v` umbenennen (z. B. `4.2.3`), `date` (`YYYY-MM-DD`) setzen und darüber einen neuen leeren `UNRELEASED`-Block anlegen.
+- Erlaubte `type`-Werte: `feature`, `fix`, `improvement`, `change`, `breaking`, `security`, `removed`, `warning`.
+- Prüfen: `python3 scripts/check_changelog.py v4.2.3`
+- Der Release-Workflow bricht ab, wenn diese Prüfung fehlschlägt.
+
 ## Updates per WLAN (OTA)
 
 Am FilaMan-Server registrierte Geräte holen Firmware-Updates direkt vom Server, ohne Kabel.

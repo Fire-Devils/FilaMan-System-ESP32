@@ -1,0 +1,162 @@
+{
+  "versions": [
+    {
+      "version": "UNRELEASED",
+      "date": "",
+      "changes": {
+        "de": [],
+        "en": []
+      }
+    },
+    {
+      "version": "4.2.2",
+      "date": "2026-11-27",
+      "changes": {
+        "de": [
+          { "type": "fix", "text": "Orte werden jetzt auch zugeordnet, wenn zuvor eine Bambu-Spule oder eine Spule nur mit Tag-Kennung gescannt wurde. Vorher erschien „Scan spool first“ oder eine früher gescannte andere Spule wurde verschoben." },
+          { "type": "change", "text": "Ein Tag mit unbekanntem Inhalt zeigt jetzt „Wiegen...“ statt „Unbekannter Tag“ und wird über seine Kennung als Spule behandelt und für die Ortszuordnung gemerkt." },
+          { "type": "fix", "text": "Läuft die Rückfrage zu „Spule voll“ ohne Antwort ab, zeigt die Waage wieder Restgewicht oder Gewicht an." },
+          { "type": "improvement", "text": "Diagnosedaten zur Fehlersuche enthalten jetzt auch, was das Display gerade anzeigt." }
+        ],
+        "en": [
+          { "type": "fix", "text": "Locations are now assigned correctly even when a Bambu spool or a spool with only a tag ID was scanned before. Previously “Scan spool first” appeared or a previously scanned other spool was moved." },
+          { "type": "change", "text": "A tag with unknown content now shows “Weighing...” instead of “Unknown tag” and is treated as a spool via its tag ID and remembered for location assignment." },
+          { "type": "fix", "text": "If the “Spool full” prompt expires without an answer, the scale shows the remaining weight or weight again." },
+          { "type": "improvement", "text": "Diagnostic data for troubleshooting now also includes what the display is currently showing." }
+        ]
+      }
+    },
+    {
+      "version": "4.2.1",
+      "date": "2026-11-27",
+      "changes": {
+        "de": [
+          { "type": "improvement", "text": "Diagnosedaten zur Fehlersuche enthalten jetzt auch „Spule voll“-Vorgänge und die letzte Antwort des Servers dazu." }
+        ],
+        "en": [
+          { "type": "improvement", "text": "Diagnostic data for troubleshooting now also includes “Spool full” actions and the server's last response to them." }
+        ]
+      }
+    },
+    {
+      "version": "4.2.0",
+      "date": "2026-11-26",
+      "changes": {
+        "de": [
+          { "type": "feature", "text": "Neue Diagnoseabfrage zur Fehlersuche (nur lesend). Am normalen Betrieb ändert sich nichts." }
+        ],
+        "en": [
+          { "type": "feature", "text": "New diagnostic query for troubleshooting (read-only). Nothing changes in normal operation." }
+        ]
+      }
+    },
+    {
+      "version": "4.1.1",
+      "date": "2026-11-26",
+      "changes": {
+        "de": [
+          { "type": "fix", "text": "Ein neu gelesener Tag wird wieder gesendet, die Anzeige bleibt nicht mehr auf „Wiegen“ hängen." },
+          { "type": "fix", "text": "Beim ruhigen Auflegen der Spule wird nicht mehr ein zweites Mal gelesen und gesendet." },
+          { "type": "fix", "text": "Nach „Spule voll“ wird der Rest angezeigt und die Gewichtsanzeige neu gezeichnet, auch nach Fehlermeldungen." },
+          { "type": "fix", "text": "Langes Drücken der Touch-Taste für „Spule voll“ funktioniert auch direkt nach dem Schreiben eines Tags." },
+          { "type": "change", "text": "Das Bestätigungsfenster (Langdruck und Rückfrage zum Überschreiben des Leergewichts) bleibt jetzt 8 Sekunden offen." },
+          { "type": "fix", "text": "Die „Spule voll“-Meldungen blockieren die Waage nicht mehr, während sie angezeigt werden." }
+        ],
+        "en": [
+          { "type": "fix", "text": "A newly read tag is sent again; the display no longer gets stuck on “Weighing”." },
+          { "type": "fix", "text": "Placing the spool calmly no longer triggers a second read and send." },
+          { "type": "fix", "text": "After “Spool full” the remaining weight is shown and the weight display is redrawn, also after error messages." },
+          { "type": "fix", "text": "Long-pressing the touch button for “Spool full” also works right after writing a tag." },
+          { "type": "change", "text": "The confirmation window (long press and the question about overwriting the empty weight) now stays open for 8 seconds." },
+          { "type": "fix", "text": "The “Spool full” messages no longer block the scale while they are displayed." }
+        ]
+      }
+    },
+    {
+      "version": "4.1.0",
+      "date": "2026-11-26",
+      "changes": {
+        "de": [
+          { "type": "feature", "text": "Neue Einstellung „Spule voll“ (standardmäßig aus): Hält man die Touch-Taste 1,5 Sekunden bei gelesenem Tag und stabilem Gewicht, fragt die Waage „Spool full?“. Ein Tipp innerhalb von 5 Sekunden sendet Tag und Gewicht an den Server, der daraus das Leergewicht der Spule berechnet." },
+          { "type": "feature", "text": "Weicht das berechnete Leergewicht vom gespeicherten ab, zeigt das Display altes und neues Leergewicht; ein Tipp bestätigt das Überschreiben." },
+          { "type": "change", "text": "Ein kurzer Druck auf die Touch-Taste setzt die Waage beim Loslassen auf null statt schon beim Drücken." }
+        ],
+        "en": [
+          { "type": "feature", "text": "New “Spool full” setting (off by default): holding the touch button for 1.5 seconds with a tag read and a stable weight makes the scale ask “Spool full?”. A tap within 5 seconds sends tag and weight to the server, which derives the empty spool weight from them." },
+          { "type": "feature", "text": "If the calculated empty weight differs from the stored one, the display shows the old and new empty weight; a tap confirms the overwrite." },
+          { "type": "change", "text": "A short press on the touch button now zeroes the scale on release instead of on press." }
+        ]
+      }
+    },
+    {
+      "version": "4.0.4",
+      "date": "2026-11-26",
+      "changes": {
+        "de": [
+          { "type": "security", "text": "Absturz der Waage durch NFC-Tags mit zu langer Kennung behoben. Solche Tags werden jetzt als „kein Tag“ behandelt." }
+        ],
+        "en": [
+          { "type": "security", "text": "Fixed a crash of the scale caused by NFC tags with an overly long ID. Such tags are now treated as “no tag”." }
+        ]
+      }
+    },
+    {
+      "version": "4.0.3",
+      "date": "2026-11-24",
+      "changes": {
+        "de": [
+          { "type": "improvement", "text": "Meldet FilaMan eine neue Firmware, prüft die Waage sofort auf Updates, statt bis zu 6 Stunden zu warten. Die regelmäßige Prüfung bleibt als Reserve für ältere Server." }
+        ],
+        "en": [
+          { "type": "improvement", "text": "When FilaMan reports a new firmware, the scale checks for updates right away instead of waiting up to 6 hours. The scheduled check remains as a fallback for older servers." }
+        ]
+      }
+    },
+    {
+      "version": "4.0.2",
+      "date": "2026-11-24",
+      "changes": {
+        "de": [
+          { "type": "improvement", "text": "Eine neue Firmware wird erst aktiviert, wenn sie vollständig geladen und geprüft ist." },
+          { "type": "improvement", "text": "Schlägt ein Download fehl oder ist der Server nicht erreichbar, versucht die Waage es nach 1 Minute erneut (bis zu 3 Mal) statt erst nach 6 Stunden." },
+          { "type": "change", "text": "Die erste Update-Prüfung erfolgt 3 Minuten nach dem Start, damit die WLAN-Verbindung stabil ist." }
+        ],
+        "en": [
+          { "type": "improvement", "text": "A new firmware is only activated once it has been fully downloaded and verified." },
+          { "type": "improvement", "text": "If a download fails or the server cannot be reached, the scale retries after 1 minute (up to 3 times) instead of waiting 6 hours." },
+          { "type": "change", "text": "The first update check now happens 3 minutes after boot, so the WiFi connection is stable." }
+        ]
+      }
+    },
+    {
+      "version": "4.0.1",
+      "date": "2026-11-24",
+      "changes": {
+        "de": [
+          { "type": "feature", "text": "Neue optionale Einstellung „NFC nur bei stabilem Gewicht“ (Weboberfläche, Setup; standardmäßig aus). Das NFC-Lesen stört die Wägezelle und kann das Gewicht um mehrere Gramm schwanken lassen. Mit der Einstellung liest die Waage nur in kurzen Fenstern bei stabilem Gewicht und schaltet das NFC-Feld dazwischen ab." },
+          { "type": "improvement", "text": "Bei aktivierter Einstellung erkennt die Waage einen direkten Spulenwechsel: Ändert sich das Gewicht nach dem Lesen eines Tags um 5 g oder mehr, wird die neue Spule neu erkannt." }
+        ],
+        "en": [
+          { "type": "feature", "text": "New optional setting “NFC only when weight is stable” (web interface, Setup; off by default). NFC reading disturbs the load cell and can make the weight jitter by several grams. With the setting on, the scale only reads in short windows while the weight is stable and switches the NFC field off in between." },
+          { "type": "improvement", "text": "With the setting on, the scale detects a direct spool swap: if the weight changes by 5 g or more after a tag was read, the new spool is detected again." }
+        ]
+      }
+    },
+    {
+      "version": "4.0.0",
+      "date": "2026-11-23",
+      "changes": {
+        "de": [
+          { "type": "fix", "text": "Firmware-Updates, die länger als 10 Sekunden dauern, lösen keinen Neustart der Waage mehr aus." },
+          { "type": "improvement", "text": "Unterbrochene Firmware-Downloads setzt die Waage an der letzten Stelle fort (bis zu 10 Versuche). Kommen 10 Sekunden lang keine Daten an, verbindet sie sich neu." },
+          { "type": "fix", "text": "Nach einem Update meldet die Waage den Erfolg zuverlässig an FilaMan." }
+        ],
+        "en": [
+          { "type": "fix", "text": "Firmware updates that take longer than 10 seconds no longer cause the scale to reboot." },
+          { "type": "improvement", "text": "The scale resumes interrupted firmware downloads at the last position (up to 10 attempts). If no data arrives for 10 seconds, it reconnects." },
+          { "type": "fix", "text": "After an update, the scale reliably reports success to FilaMan." }
+        ]
+      }
+    }
+  ]
+}
