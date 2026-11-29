@@ -202,7 +202,7 @@ A+ grün*
 Jedes Release braucht einen Eintrag in `changelog.json` (Repo-Root). FilaMan zeigt die Datei vom `main`-Branch als Update-Hinweise an.
 
 - Änderungen laufend im obersten Block `UNRELEASED` eintragen, in `de` und `en` (gleiche Anzahl und Reihenfolge).
-- Vor dem Tag `version` dieses Blocks in die Version ohne `v` umbenennen (z. B. `4.2.3`), `date` (`YYYY-MM-DD`) setzen und darüber einen neuen leeren `UNRELEASED`-Block anlegen.
+- `release.sh` erledigt das Umbenennen automatisch: Der `UNRELEASED`-Block wird zur neuen Version mit dem heutigen Datum, darüber entsteht ein neuer leerer `UNRELEASED`-Block. Es bricht ab, wenn `UNRELEASED` leer ist oder `de`/`en` unterschiedlich lang sind. Wer den Tag von Hand setzt, ruft vorher `python3 scripts/release_changelog.py 4.2.3` auf (optional `--date YYYY-MM-DD`).
 - Erlaubte `type`-Werte: `feature`, `fix`, `improvement`, `change`, `breaking`, `security`, `removed`, `warning`.
 - Prüfen: `python3 scripts/check_changelog.py v4.2.3`
 - Der Release-Workflow bricht ab, wenn diese Prüfung fehlschlägt.
