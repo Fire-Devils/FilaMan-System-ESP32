@@ -1,3 +1,4 @@
+#include "buzzer.h"
 #include "api.h"
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
@@ -172,6 +173,7 @@ bool sendWeight(int spoolId, String tagUuid, float measuredWeight) {
     Serial.printf("API response code: %d\n", httpCode);
 
     if (httpCode == 200) {
+        buzzerPlay(BEEP_WEIGHT_SENT);
         String response = http.getString();
         JsonDocument responseDoc;
         DeserializationError error = deserializeJson(responseDoc, response);
@@ -187,6 +189,7 @@ bool sendWeight(int spoolId, String tagUuid, float measuredWeight) {
         return true;
     }
     else {
+        buzzerPlay(BEEP_ERROR);
         oledShowProgressBar(1, 1, tr(STR_FAILURE), tr(STR_API_ERROR));
         oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);
         vTaskDelay(pdMS_TO_TICKS(2000));

@@ -141,6 +141,10 @@ E- black
 A- white
 A+ green*
 
+### Optional Buzzer (Piezo)
+
+A passive piezo disc can give audible feedback (tag detected, weight sent, error). Connect it directly between a free GPIO and GND, no resistor needed. Enable it under Setup > Buzzer, pick a GPIO from the offered list (only free, usable pins are shown) and adjust beeps, pitch and duration per event; "Test" plays a sample. Off by default.
+
 ## Software Dependencies
 
 ### ESP32 Libraries

@@ -1,4 +1,5 @@
 #include "website.h"
+#include "buzzer.h"
 #include "commonFS.h"
 #include "api.h"
 #include <ArduinoJson.h>
@@ -449,6 +450,66 @@ void setupWebserver(AsyncWebServer &server) {
             return;
         }
         saveWifiTxPower(txPower);
+        request->send(200, "application/json", "{\"success\": true}");
+    });
+
+    server.on("/api/buzzer", HTTP_GET, [](AsyncWebServerRequest *request){
+        JsonDocument doc;
+        buzzerConfigToJson(doc.to<JsonObject>());
+        String response;
+        serializeJson(doc, response);
+        request->send(200, "application/json", response);
+    });
+
+    server.on("/api/buzzer", HTTP_POST, [](AsyncWebServerRequest *request){}, NULL, [](AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total){
+        JsonDocument doc;
+        if (deserializeJson(doc, (const uint8_t*)data, len)) {
+            request->send(400, "application/json", "{\"success\": false, \"error\": \"Invalid JSON\"}");
+            return;
+        }
+        BuzzerConfig cfg = buzzerConfig;
+        if (doc["enabled"].is<bool>()) cfg.enabled = doc["enabled"].as<bool>();
+        if (doc["pin"].is<int>()) cfg.pin = (int8_t)doc["pin"].as<int>();
+        for (int i = 0; i < BEEP_EVENT_COUNT; i++) {
+            JsonVariantConst v = doc["events"][buzzerEventKey((BuzzerEvent)i)];
+            if (!v.is<JsonObjectConst>()) continue;
+            BuzzerEventCfg &c = cfg.ev[i];
+            if (v["enabled"].is<bool>()) c.enabled = v["enabled"].as<bool>();
+            if (v["count"].is<int>()) c.count = constrain(v["count"].as<int>(), 1, 5);
+            if (v["freq"].is<int>()) c.freq = constrain(v["freq"].as<int>(), 500, 5000);
+            if (v["durationMs"].is<int>()) c.durationMs = constrain(v["durationMs"].as<int>(), 30, 1000);
+            if (v["pauseMs"].is<int>()) c.pauseMs = constrain(v["pauseMs"].as<int>(), 30, 1000);
+        }
+        if (!buzzerSaveConfig(cfg)) {
+            request->send(400, "application/json", "{\"success\": false, \"error\": \"Invalid pin\"}");
+            return;
+        }
+        request->send(200, "application/json", "{\"success\": true}");
+    });
+
+    server.on("/api/buzzer-test", HTTP_POST, [](AsyncWebServerRequest *request){}, NULL, [](AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total){
+        JsonDocument doc;
+        if (deserializeJson(doc, (const uint8_t*)data, len)) {
+            request->send(400, "application/json", "{\"success\": false, \"error\": \"Invalid JSON\"}");
+            return;
+        }
+        String ev = doc["event"] | "";
+        int idx = -1;
+        for (int i = 0; i < BEEP_EVENT_COUNT; i++) if (ev == buzzerEventKey((BuzzerEvent)i)) idx = i;
+        if (idx < 0) {
+            request->send(400, "application/json", "{\"success\": false, \"error\": \"Unknown event\"}");
+            return;
+        }
+        BuzzerEventCfg c = buzzerConfig.ev[idx];
+        int pin = doc["pin"].is<int>() ? doc["pin"].as<int>() : buzzerConfig.pin;
+        if (doc["count"].is<int>()) c.count = constrain(doc["count"].as<int>(), 1, 5);
+        if (doc["freq"].is<int>()) c.freq = constrain(doc["freq"].as<int>(), 500, 5000);
+        if (doc["durationMs"].is<int>()) c.durationMs = constrain(doc["durationMs"].as<int>(), 30, 1000);
+        if (doc["pauseMs"].is<int>()) c.pauseMs = constrain(doc["pauseMs"].as<int>(), 30, 1000);
+        if (!buzzerTest(pin, c)) {
+            request->send(400, "application/json", "{\"success\": false, \"error\": \"Invalid pin or queue full\"}");
+            return;
+        }
         request->send(200, "application/json", "{\"success\": true}");
     });
 

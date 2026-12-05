@@ -4,8 +4,12 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
-        "de": [],
-        "en": []
+        "de": [
+          { "type": "feature", "text": "Optionaler Piezo-Summer für akustische Rückmeldung: Piepton, wenn ein Tag erkannt wurde, das Gewicht gesendet wurde oder ein Fehler auftrat. Anschluss und Töne lassen sich in den Einstellungen festlegen und probehören." }
+        ],
+        "en": [
+          { "type": "feature", "text": "Optional piezo buzzer for audible feedback: a beep when a tag is detected, the weight has been sent or an error occurred. Wiring and sounds can be set and test-played in the settings." }
+        ]
       }
     },
     {

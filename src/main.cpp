@@ -15,6 +15,7 @@
 #include "commonFS.h"
 #include "lang.h"
 #include "server_ota.h"
+#include "buzzer.h"
 
 bool mainTaskWasPaused = 0;
 bool touchSensorConnected = false;
@@ -35,6 +36,9 @@ void setup() {
 
   // LittleFS (nur noch Konfiguration; Weboberflaeche liegt in der Firmware)
   initializeFileSystem();
+
+  // Optionaler Summer (nicht blockierend)
+  buzzerInit();
 
   // Load language setting from NVS (before display init)
   loadLanguage();

@@ -1,3 +1,4 @@
+#include "buzzer.h"
 #include "nfc.h"
 #include <Arduino.h>
 #include <Preferences.h>
@@ -1205,6 +1206,7 @@ bool decodeNdefAndReturnJson(const byte* encodedMessage, size_t bufferSize, Stri
         oledSetPriority(DISPLAY_PRIORITY_ACTION, 2000);
       }
     } else {
+      buzzerPlay(BEEP_ERROR);
       oledShowProgressBar(4, 4, tr(STR_FAILURE_EXCL), tr(STR_API_OFFLINE));
       oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);
     }
@@ -1656,6 +1658,7 @@ void scanRfidTask(void * parameter) {
 
         // Wake display when a tag is detected
         oledResetActivityTimer();
+        buzzerPlay(BEEP_TAG_DETECTED);  // einmal pro Auflegen, Fehlerton folgt ggf. danach
 
         // Display some basic information about the card
         Serial.println("Found an ISO14443A card");
@@ -1702,6 +1705,7 @@ void scanRfidTask(void * parameter) {
             uint8_t* data = (uint8_t*)malloc(tagSize);
             if (data == NULL) {
               Serial.println("Fehler: Nicht genug Speicher fuer Tag-Daten");
+              buzzerPlay(BEEP_ERROR);
               oledShowProgressBar(1, 1, tr(STR_FAILURE), tr(STR_TAG_READ_ERROR));
               oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);
               nfcReaderState = NFC_READ_ERROR;
@@ -1745,6 +1749,7 @@ void scanRfidTask(void * parameter) {
 
             if (!decodeNdefAndReturnJson(data, tagSize, uidString))
             {
+              buzzerPlay(BEEP_ERROR);
               oledShowProgressBar(1, 1, tr(STR_FAILURE), tr(STR_UNKNOWN_TAG));
               oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);
               nfcReaderState = NFC_READ_ERROR;
@@ -1763,6 +1768,7 @@ void scanRfidTask(void * parameter) {
             // NTAG reading failed, try reading as Bambu Lab tag
             Serial.println("NTAG read failed, trying Bambu Lab tag...");
             if (!detectBambuTag(uid, uidLength)) {
+                buzzerPlay(BEEP_ERROR);
                 oledShowProgressBar(1, 1, tr(STR_FAILURE), tr(STR_TAG_READ_ERROR));
                 oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);
                 nfcReaderState = NFC_READ_ERROR;
@@ -1811,6 +1817,7 @@ void scanRfidTask(void * parameter) {
           {
             Serial.println("No NDEF/openspool protocol found, trying Bambu Lab tag...");
             if (!detectBambuTag(uid, uidLength)) {
+              buzzerPlay(BEEP_ERROR);
               oledShowProgressBar(1, 1, tr(STR_FAILURE), tr(STR_UNKNOWN_TAG_TYPE));
               oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);
               Serial.println("This doesn't seem to be an NTAG2xx tag (UUID length != 7 bytes)!");
