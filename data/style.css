@@ -440,5 +440,50 @@ select.fm-input option, .fm-select option {
     }
     .fm-main {
         padding: 1.5rem;
+        min-width: 0;
+    }
+}
+
+/* Handy: kompakte Navigation, nichts ragt ueber den Rand */
+@media (max-width: 900px) {
+    .fm-page {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+    .fm-sidebar {
+        gap: 1rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    .fm-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+    .fm-nav a {
+        padding: 0.5rem 0.75rem;
+    }
+    .sidebar-status {
+        margin-top: 0;
+        padding-top: 0.75rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .fm-main {
+        padding: 1rem;
+    }
+    .fm-card {
+        padding: 1.1rem;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    h2 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+    }
+    h1, h2, h3, p, label {
+        overflow-wrap: anywhere;
     }
 }
