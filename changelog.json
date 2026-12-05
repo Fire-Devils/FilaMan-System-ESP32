@@ -4,6 +4,14 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
+        "de": [],
+        "en": []
+      }
+    },
+    {
+      "version": "4.3.2",
+      "date": "2026-12-05",
+      "changes": {
         "de": [
           { "type": "feature", "text": "Der Summer meldet jetzt auch, ob ein Tag erfolgreich beschrieben wurde. Bei einem Schreibfehler gibt es standardmäßig 5 schnelle Piepser, wenn kein Tag aufgelegt wurde 3 kurze. Alle Töne lassen sich in den Einstellungen anpassen." }
         ],
