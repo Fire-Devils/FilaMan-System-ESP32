@@ -45,7 +45,7 @@ bool buzzerIsPinAllowed(int pin) {
 
 BuzzerConfig buzzerConfig;
 
-static const char* EVENT_KEYS[BEEP_EVENT_COUNT] = {"tag", "weight", "error", "write", "writeError"};
+static const char* EVENT_KEYS[BEEP_EVENT_COUNT] = {"tag", "weight", "error", "write", "writeError", "writeNoTag"};
 const char* buzzerEventKey(BuzzerEvent e) { return EVENT_KEYS[e]; }
 
 static void setDefaults(BuzzerConfig& c) {
@@ -56,6 +56,7 @@ static void setDefaults(BuzzerConfig& c) {
     c.ev[BEEP_ERROR]        = {true, 1, 800, 600, 100};
     c.ev[BEEP_WRITE_OK]     = {true, 1, 3500, 300, 60};
     c.ev[BEEP_WRITE_ERROR]  = {true, 5, 2000, 60, 50};
+    c.ev[BEEP_WRITE_NO_TAG] = {true, 3, 2500, 60, 80};  // 3 kurze Piepser
 }
 
 void buzzerClamp(BuzzerEventCfg& c) {

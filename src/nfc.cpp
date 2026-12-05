@@ -1437,7 +1437,7 @@ void writeJsonToTag(void *parameter) {
   }
   else
   {
-    buzzerPlay(BEEP_WRITE_ERROR);
+    buzzerPlay(BEEP_WRITE_NO_TAG);
     Serial.println("Fehler: Kein Tag zu schreiben gefunden.");
     oledShowProgressBar(1, 1, tr(STR_FAILURE_EXCL), tr(STR_NO_TAG_FOUND));
     oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);

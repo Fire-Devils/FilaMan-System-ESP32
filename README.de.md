@@ -143,7 +143,7 @@ A+ grün*
 
 ### Optionaler Summer (Piezo)
 
-Ein passives Piezo-Plättchen kann akustisch rückmelden (Tag erkannt, Gewicht gesendet, Fehler, Tag geschrieben, Schreibfehler). Direkt zwischen einen freien GPIO und GND anschließen, kein Widerstand nötig. Unter Setup > Buzzer aktivieren, einen GPIO aus der Liste wählen (nur freie, nutzbare Pins) und pro Ereignis Anzahl, Tonhöhe und Dauer einstellen; „Test“ spielt eine Hörprobe. Standardmäßig aus.
+Ein passives Piezo-Plättchen kann akustisch rückmelden (Tag erkannt, Gewicht gesendet, Fehler, Tag geschrieben, Schreibfehler, kein Tag gefunden). Direkt zwischen einen freien GPIO und GND anschließen, kein Widerstand nötig. Unter Setup > Buzzer aktivieren, einen GPIO aus der Liste wählen (nur freie, nutzbare Pins) und pro Ereignis Anzahl, Tonhöhe und Dauer einstellen; „Test“ spielt eine Hörprobe. Standardmäßig aus.
 
 ## Software-Abhängigkeiten
 
