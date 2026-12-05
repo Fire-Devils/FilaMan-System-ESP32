@@ -1302,6 +1302,7 @@ void writeJsonToTag(void *parameter) {
     // If so, skip writing and just send success with weight to API
     if (uidLength != 7) {
         Serial.println("Bambu Lab tag detected during write - skipping write, sending result with weight");
+        buzzerPlay(BEEP_WRITE_OK);
         oledShowProgressBar(1, 1, tr(STR_WRITE_TAG), tr(STR_DONE));
         oledSetPriority(DISPLAY_PRIORITY_ACTION, 2000);
 
@@ -1329,6 +1330,7 @@ void writeJsonToTag(void *parameter) {
         //oledDisplayText("NFC-Tag written");
         //vTaskDelay(pdMS_TO_TICKS(1000));
         nfcReaderState = NFC_WRITE_SUCCESS;
+        buzzerPlay(BEEP_WRITE_OK);
         // aktualisieren der Website wenn sich der Status ändert
         sendNfcData();
         if(params->tagType){
@@ -1420,6 +1422,7 @@ void writeJsonToTag(void *parameter) {
     }
     else
     {
+        buzzerPlay(BEEP_WRITE_ERROR);
         Serial.println("Fehler beim Schreiben der NDEF-Message auf den Tag");
         oledShowIcon("failed");
         oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);
@@ -1434,6 +1437,7 @@ void writeJsonToTag(void *parameter) {
   }
   else
   {
+    buzzerPlay(BEEP_WRITE_ERROR);
     Serial.println("Fehler: Kein Tag zu schreiben gefunden.");
     oledShowProgressBar(1, 1, tr(STR_FAILURE_EXCL), tr(STR_NO_TAG_FOUND));
     oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);

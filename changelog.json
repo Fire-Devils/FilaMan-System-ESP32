@@ -4,8 +4,12 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
-        "de": [],
-        "en": []
+        "de": [
+          { "type": "feature", "text": "Der Summer meldet jetzt auch, ob ein Tag erfolgreich beschrieben wurde. Bei einem Schreibfehler gibt es standardmäßig 5 schnelle Piepser. Beide Töne lassen sich in den Einstellungen anpassen." }
+        ],
+        "en": [
+          { "type": "feature", "text": "The buzzer now also signals whether a tag was written successfully. A write error plays 5 quick beeps by default. Both sounds can be adjusted in the settings." }
+        ]
       }
     },
     {
