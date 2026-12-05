@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FilaMan - Filament Management</title>
+    <title data-i18n="title.index">FilaMan - Filament Management</title>
     <link rel="icon" type="image/png" href="/favicon.ico">
     <link rel="stylesheet" href="style.css">
+    <script src="/i18n.js"></script>
 </head>
 <body>
     <div class="fm-page">
@@ -17,15 +18,15 @@
                 </div>
             </div>
             <nav class="fm-nav">
-                <a href="/" class="active">Start</a>
-                <a href="/waage">Scale</a>
-                <a href="/setup">Setup</a>
-                <a href="/upgrade">Upgrade</a>
+                <a href="/" class="active" data-i18n="nav.start">Start</a>
+                <a href="/waage" data-i18n="nav.scale">Scale</a>
+                <a href="/setup" data-i18n="nav.setup">Setup</a>
+                <a href="/upgrade" data-i18n="nav.upgrade">Upgrade</a>
             </nav>
             <div class="sidebar-status">
                 <div class="status-item">
                     <span class="status-dot" id="filamanDot"></span>
-                    <span>System Sync</span>
+                    <span data-i18n="status.sync">System Sync</span>
                 </div>
                 <div class="status-item">
                     <span id="ramStatus"></span>
@@ -35,39 +36,33 @@
 
         <main class="fm-main">
             <header>
-                <h1>Welcome to FilaMan</h1>
-                <p>Your smart solution for <strong>Filament Management</strong> in 3D printing.</p>
+                <h1 data-i18n="index.h1">Welcome to FilaMan</h1>
+                <p data-i18n-html="index.sub">Your smart solution for <strong>Filament Management</strong> in 3D printing.</p>
             </header>
 
             <div class="fm-card" style="border-color: var(--accent-3); background: rgba(247, 200, 106, 0.05);">
-                <h3 style="color: var(--accent-3);">System Compatibility</h3>
-                <p>
-                    Starting with <strong>Version 3.0.0</strong>, this scale is exclusively designed for use with the 
-                    <a href="https://github.com/Fire-Devils/filaman-system" target="_blank" style="color: var(--accent-2); text-decoration: underline;">FilaMan-System</a>.
-                </p>
+                <h3 style="color: var(--accent-3);" data-i18n="index.compat.title">System Compatibility</h3>
+                <p data-i18n-html="index.compat.text">Starting with <strong>Version 3.0.0</strong>, this scale is exclusively designed for use with the FilaMan-System.</p>
             </div>
 
             <div class="fm-card">
-                <h2>About FilaMan</h2>
-                <p>
-                    FilaMan is designed to simplify filament spool management. Identify and weigh your spools 
-                    automatically and keep your inventory synced with the FilaMan-System.
-                </p>
-                <a href="https://www.filaman.app" target="_blank" class="fm-btn fm-btn-outline">Visit Website</a>
+                <h2 data-i18n="index.about.title">About FilaMan</h2>
+                <p data-i18n="index.about.text">FilaMan is designed to simplify filament spool management.</p>
+                <a href="https://www.filaman.app" target="_blank" class="fm-btn fm-btn-outline" data-i18n="index.about.btn">Visit Website</a>
             </div>
 
             <div class="features-grid">
                 <div class="fm-card fm-card-hover">
-                    <h3>Spool Identification</h3>
-                    <p>Easily identify filament spools using NFC tags for instant tracking.</p>
+                    <h3 data-i18n="index.f1.title">Spool Identification</h3>
+                    <p data-i18n="index.f1.text">Easily identify filament spools using NFC tags for instant tracking.</p>
                 </div>
                 <div class="fm-card fm-card-hover">
-                    <h3>Automatic Sync</h3>
-                    <p>Seamlessly update spool data with the FilaMan API for accurate tracking.</p>
+                    <h3 data-i18n="index.f2.title">Automatic Sync</h3>
+                    <p data-i18n="index.f2.text">Seamlessly update spool data with the FilaMan API for accurate tracking.</p>
                 </div>
                 <div class="fm-card fm-card-hover">
-                    <h3>Scale Integration</h3>
-                    <p>Built-in scale support for precise remaining weight calculation.</p>
+                    <h3 data-i18n="index.f3.title">Scale Integration</h3>
+                    <p data-i18n="index.f3.text">Built-in scale support for precise remaining weight calculation.</p>
                 </div>
             </div>
         </main>
@@ -92,7 +87,7 @@
                 if (data.type === 'heartbeat') {
                     const dot = document.getElementById('filamanDot');
                     dot.className = data.filaman_connected ? 'status-dot online' : 'status-dot offline';
-                    document.getElementById('ramStatus').textContent = data.freeHeap + ' KB free';
+                    document.getElementById('ramStatus').textContent = data.freeHeap + ' ' + t('status.kbFree');
                 }
             };
             ws.onclose = () => setTimeout(connectWebSocket, 2000);

@@ -182,6 +182,9 @@ void setupWebserver(AsyncWebServer &server) {
     server.on("/style.css", HTTP_GET, [](AsyncWebServerRequest *request){
         sendWebAsset(request, "/style.css", CACHE_ASSETS);
     });
+    server.on("/i18n.js", HTTP_GET, [](AsyncWebServerRequest *request){
+        sendWebAsset(request, "/i18n.js", NO_CACHE);
+    });
     server.on("/logo.png", HTTP_GET, [](AsyncWebServerRequest *request){
         sendWebAsset(request, "/logo.png", CACHE_ASSETS);
     });

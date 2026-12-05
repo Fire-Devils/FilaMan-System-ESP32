@@ -243,6 +243,155 @@ p {
     border-color: var(--accent);
 }
 
+/* Select dropdowns: own look instead of the native one */
+select.fm-input, .fm-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    padding: 0.75rem 2.75rem 0.75rem 1rem;
+    line-height: 1.4;
+    min-height: 2.9rem;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23b5c7bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem 1rem;
+}
+
+select.fm-input:hover, .fm-select:hover,
+select.fm-input:focus, .fm-select:focus {
+    border-color: var(--accent);
+}
+
+select.fm-input option, .fm-select option {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Two-column form grid, single column on narrow screens */
+.fm-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.25rem;
+}
+
+.fm-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0.25rem 0 1rem;
+}
+
+/* Visually separated sub block inside a card */
+.fm-subcard {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    margin: 1.25rem 0;
+}
+
+.fm-subcard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.fm-subcard-head h3 {
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.fm-subcard-head .fm-hint {
+    margin-bottom: 0;
+}
+
+.fm-range-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.fm-range-row input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--accent);
+}
+
+.fm-range-row input[type="number"] {
+    width: 6rem;
+    flex: none;
+}
+
+/* Toggle switch (checkbox with track) */
+.fm-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 0.9rem;
+    min-height: 2.9rem;
+}
+
+.fm-switch-compact {
+    min-height: 0;
+    flex: none;
+}
+
+.fm-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.fm-switch-track {
+    position: relative;
+    width: 2.6rem;
+    height: 1.5rem;
+    flex: none;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.fm-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transform: translateY(-50%);
+    transition: left 0.2s, background 0.2s;
+}
+
+.fm-switch input:checked + .fm-switch-track {
+    background: rgba(78, 227, 162, 0.2);
+    border-color: var(--accent);
+}
+
+.fm-switch input:checked + .fm-switch-track::after {
+    left: 1.25rem;
+    background: var(--accent);
+}
+
+.fm-switch input:focus-visible + .fm-switch-track {
+    border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+    .fm-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Features Grid */
 .features-grid {
     display: grid;

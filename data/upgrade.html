@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FilaMan - Firmware Upgrade</title>
+    <title data-i18n="title.upgrade">FilaMan - Firmware Upgrade</title>
     <link rel="icon" type="image/png" href="/favicon.ico">
     <link rel="stylesheet" href="style.css">
+    <script src="/i18n.js"></script>
 </head>
 <body>
     <div class="fm-page">
@@ -17,15 +18,15 @@
                 </div>
             </div>
             <nav class="fm-nav">
-                <a href="/">Start</a>
-                <a href="/waage">Scale</a>
-                <a href="/setup">Setup</a>
-                <a href="/upgrade" class="active">Upgrade</a>
+                <a href="/" data-i18n="nav.start">Start</a>
+                <a href="/waage" data-i18n="nav.scale">Scale</a>
+                <a href="/setup" data-i18n="nav.setup">Setup</a>
+                <a href="/upgrade" class="active" data-i18n="nav.upgrade">Upgrade</a>
             </nav>
             <div class="sidebar-status">
                 <div class="status-item">
                     <span class="status-dot" id="filamanDot"></span>
-                    <span>System Sync</span>
+                    <span data-i18n="status.sync">System Sync</span>
                 </div>
                 <div class="status-item">
                     <span id="ramStatus"></span>
@@ -35,31 +36,31 @@
 
         <main class="fm-main">
             <header>
-                <h1>Firmware Upgrade</h1>
-                <p>Keep your device up to date with the latest features and security improvements.</p>
+                <h1 data-i18n="upgrade.h1">Firmware Upgrade</h1>
+                <p data-i18n="upgrade.sub">Keep your device up to date with the latest features and security improvements.</p>
             </header>
 
             <div class="fm-card" style="border-color: var(--accent-3);">
-                <h3 style="color: var(--accent-3);">Important Warning</h3>
-                <p>Do <strong>not</strong> power off the device during the update process. A failed update may require manual recovery.</p>
+                <h3 style="color: var(--accent-3);" data-i18n="upgrade.warn.title">Important Warning</h3>
+                <p data-i18n-html="upgrade.warn.text">Do <strong>not</strong> power off the device during the update process. A failed update may require manual recovery.</p>
             </div>
 
             <div class="features-grid">
                 <div class="fm-card">
-                    <h2>Firmware Update</h2>
-                    <p>Upload a new binary firmware file.</p>
+                    <h2 data-i18n="upgrade.fw.title">Firmware Update</h2>
+                    <p data-i18n="upgrade.fw.text">Upload a new binary firmware file.</p>
                     <form id="firmwareForm" enctype='multipart/form-data' data-type="firmware">
                         <div class="fm-form-group">
                             <input type='file' name='update' accept='.bin' required class="fm-input">
                         </div>
-                        <input type='submit' value='Start Update' class="fm-btn fm-btn-primary" style="width: 100%;">
+                        <input type='submit' value='Start Update' data-i18n-value="upgrade.fw.btn" class="fm-btn fm-btn-primary" style="width: 100%;">
                     </form>
                 </div>
 
             </div>
 
             <div id="progressContainer" class="fm-card" style="display: none; margin-top: 2rem;">
-                <h3 id="updateStatus">Update in progress...</h3>
+                <h3 id="updateStatus" data-i18n="upgrade.progress">Update in progress...</h3>
                 <div style="width: 100%; background: var(--bg); height: 24px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 1rem 0;">
                     <div id="progressBar" style="width: 0%; height: 100%; background: var(--accent); transition: width 0.3s ease;"></div>
                 </div>
@@ -93,7 +94,7 @@
                 if (data.type === "heartbeat") {
                     const dot = document.getElementById('filamanDot');
                     dot.className = data.filaman_connected ? 'status-dot online' : 'status-dot offline';
-                    document.getElementById('ramStatus').textContent = data.freeHeap + ' KB free';
+                    document.getElementById('ramStatus').textContent = data.freeHeap + ' ' + t('status.kbFree');
                 }
                 if (data.type === "updateProgress" && updateInProgress) {
                     progressContainer.style.display = 'block';
@@ -128,7 +129,7 @@
             xhr.open('POST', '/update', true);
             xhr.onload = function() {
                 if (xhr.status !== 200) {
-                    status.textContent = "Update failed: " + xhr.responseText;
+                    status.textContent = t('upgrade.failed') + xhr.responseText;
                     status.style.color = 'var(--error-text)';
                     updateInProgress = false;
                     document.querySelectorAll('input[type=submit]').forEach(btn => btn.disabled = false);

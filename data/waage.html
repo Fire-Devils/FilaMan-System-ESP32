@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FilaMan - Scale Configuration</title>
+    <title data-i18n="title.waage">FilaMan - Scale Configuration</title>
     <link rel="icon" type="image/png" href="/favicon.ico">
     <link rel="stylesheet" href="style.css">
+    <script src="/i18n.js"></script>
 </head>
 <body>
     <div class="fm-page">
@@ -17,15 +18,15 @@
                 </div>
             </div>
             <nav class="fm-nav">
-                <a href="/">Start</a>
-                <a href="/waage" class="active">Scale</a>
-                <a href="/setup">Setup</a>
-                <a href="/upgrade">Upgrade</a>
+                <a href="/" data-i18n="nav.start">Start</a>
+                <a href="/waage" class="active" data-i18n="nav.scale">Scale</a>
+                <a href="/setup" data-i18n="nav.setup">Setup</a>
+                <a href="/upgrade" data-i18n="nav.upgrade">Upgrade</a>
             </nav>
             <div class="sidebar-status">
                 <div class="status-item">
                     <span class="status-dot" id="filamanDot"></span>
-                    <span>System Sync</span>
+                    <span data-i18n="status.sync">System Sync</span>
                 </div>
                 <div class="status-item">
                     <span id="ramStatus"></span>
@@ -35,36 +36,36 @@
 
         <main class="fm-main">
             <header>
-                <h1>Scale Configuration</h1>
-                <p>Manage and calibrate your built-in scale for precise filament weighing.</p>
+                <h1 data-i18n="waage.h1">Scale Configuration</h1>
+                <p data-i18n="waage.sub">Manage and calibrate your built-in scale for precise filament weighing.</p>
             </header>
 
             <div class="fm-card">
-                <h2>Scale Actions</h2>
+                <h2 data-i18n="waage.actions">Scale Actions</h2>
                 <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-                    <button id="calibrateBtn" class="fm-btn fm-btn-primary">Calibrate Scale</button>
-                    <button id="tareBtn" class="fm-btn fm-btn-outline">Tare Scale</button>
+                    <button id="calibrateBtn" class="fm-btn fm-btn-primary" data-i18n="waage.calibrate">Calibrate Scale</button>
+                    <button id="tareBtn" class="fm-btn fm-btn-outline" data-i18n="waage.tare">Tare Scale</button>
                     
                     <label class="status-pill" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
                         <input type="checkbox" id="autoTareCheckbox" onchange="setAutoTare(this.checked);" %autoTare%>
-                        <span>Enable Auto-TARE</span>
+                        <span data-i18n="waage.autoTare">Enable Auto-TARE</span>
                     </label>
                 </div>
                 <div id="statusMessage" style="margin-top: 1.5rem; color: var(--accent);"></div>
             </div>
 
             <div id="calibrationCard" class="fm-card" style="display: none; border-color: var(--error-text);">
-                <h2>Calibration Procedure</h2>
-                <p>Follow these steps carefully to ensure accuracy:</p>
+                <h2 data-i18n="calib.title">Calibration Procedure</h2>
+                <p data-i18n="calib.intro">Follow these steps carefully to ensure accuracy:</p>
                 <ol style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-muted);">
-                    <li>Ensure the scale is completely empty.</li>
-                    <li>Prepare a 500g calibration weight.</li>
-                    <li>Click "Start Calibration" below.</li>
-                    <li>Step 1: Wait for zero-point reading.</li>
-                    <li>Step 2: Place the 500g weight on the scale when prompted.</li>
-                    <li>Step 3: Remove the weight.</li>
+                    <li data-i18n="calib.s1">Ensure the scale is completely empty.</li>
+                    <li data-i18n="calib.s2">Prepare a 500g calibration weight.</li>
+                    <li data-i18n="calib.s3">Click "Start Calibration" below.</li>
+                    <li data-i18n="calib.s4">Step 1: Wait for zero-point reading.</li>
+                    <li data-i18n="calib.s5">Step 2: Place the 500g weight on the scale when prompted.</li>
+                    <li data-i18n="calib.s6">Step 3: Remove the weight.</li>
                 </ol>
-                <button id="startCalibrationBtn" class="fm-btn fm-btn-danger">Start Calibration</button>
+                <button id="startCalibrationBtn" class="fm-btn fm-btn-danger" data-i18n="calib.start">Start Calibration</button>
             </div>
         </main>
     </div>
@@ -86,12 +87,12 @@
             ws = new WebSocket(`ws://${window.location.hostname}/ws`);
             
             ws.onopen = () => {
-                statusMessage.textContent = 'Scale connected via WebSocket';
+                statusMessage.textContent = t('waage.connected');
                 enableButtons(true);
             };
 
             ws.onclose = () => {
-                statusMessage.textContent = 'Scale connection lost. Reconnecting...';
+                statusMessage.textContent = t('waage.lost');
                 enableButtons(false);
                 setTimeout(connectWebSocket, 2000);
             };
@@ -101,14 +102,14 @@
                 if (data.type === 'heartbeat') {
                     const dot = document.getElementById('filamanDot');
                     dot.className = data.filaman_connected ? 'status-dot online' : 'status-dot offline';
-                    document.getElementById('ramStatus').textContent = data.freeHeap + ' KB free';
+                    document.getElementById('ramStatus').textContent = data.freeHeap + ' ' + t('status.kbFree');
                 }
                 if (data.type === 'scale') {
                     if (data.payload === 'success') {
-                        statusMessage.textContent = 'Action successful';
+                        statusMessage.textContent = t('waage.ok');
                         statusMessage.style.color = 'var(--success-text)';
                     } else if (data.payload === 'error') {
-                        statusMessage.textContent = 'Error while performing action';
+                        statusMessage.textContent = t('waage.err');
                         statusMessage.style.color = 'var(--error-text)';
                     }
                 }

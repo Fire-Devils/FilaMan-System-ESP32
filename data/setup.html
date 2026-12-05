@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FilaMan - Device Setup</title>
+    <title data-i18n="title.setup">FilaMan - Device Setup</title>
     <link rel="icon" type="image/png" href="/favicon.ico">
     <link rel="stylesheet" href="style.css">
+    <script src="/i18n.js"></script>
 </head>
 <body>
     <div class="fm-page">
@@ -17,15 +18,15 @@
                 </div>
             </div>
             <nav class="fm-nav">
-                <a href="/">Start</a>
-                <a href="/waage">Scale</a>
-                <a href="/setup" class="active">Setup</a>
-                <a href="/upgrade">Upgrade</a>
+                <a href="/" data-i18n="nav.start">Start</a>
+                <a href="/waage" data-i18n="nav.scale">Scale</a>
+                <a href="/setup" class="active" data-i18n="nav.setup">Setup</a>
+                <a href="/upgrade" data-i18n="nav.upgrade">Upgrade</a>
             </nav>
             <div class="sidebar-status">
                 <div class="status-item">
                     <span class="status-dot" id="filamanDot"></span>
-                    <span>System Sync</span>
+                    <span data-i18n="status.sync">System Sync</span>
                 </div>
                 <div class="status-item">
                     <span id="ramStatus"></span>
@@ -35,34 +36,34 @@
 
         <main class="fm-main">
             <header>
-                <h1>Device Setup</h1>
-                <p>Register your device to connect it with your FilaMan-System account.</p>
+                <h1 data-i18n="setup.h1">Device Setup</h1>
+                <p data-i18n="setup.sub">Register your device to connect it with your FilaMan-System account.</p>
             </header>
 
             <div class="fm-card">
-                <h2>System Registration</h2>
-                <p>Current Status: <strong style="color: var(--accent);">%registered%</strong></p>
+                <h2 data-i18n="reg.title">System Registration</h2>
+                <p><span data-i18n="reg.status">Current Status:</span> <strong id="regStatus" style="color: var(--accent);">%registered%</strong></p>
                 
                 <div class="fm-form-group" style="margin-top: 2rem;">
-                    <label class="fm-label" for="filamanUrl">FilaMan API URL</label>
-                    <input type="text" id="filamanUrl" class="fm-input" value="%filamanUrl%" placeholder="e.g. http://192.168.1.10:8000">
+                    <label class="fm-label" for="filamanUrl" data-i18n="reg.url">FilaMan API URL</label>
+                    <input type="text" id="filamanUrl" class="fm-input" value="%filamanUrl%" placeholder="e.g. http://192.168.1.10:8000" data-i18n-placeholder="reg.url.ph">
                 </div>
                 
                 <div class="fm-form-group">
-                    <label class="fm-label" for="deviceCode">Registration Code</label>
-                    <input type="text" id="deviceCode" class="fm-input" maxlength="6" placeholder="6-digit code">
-                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Enter the 6-digit code shown in your FilaMan Dashboard.</p>
+                    <label class="fm-label" for="deviceCode" data-i18n="reg.code">Registration Code</label>
+                    <input type="text" id="deviceCode" class="fm-input" maxlength="6" placeholder="6-digit code" data-i18n-placeholder="reg.code.ph">
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;" data-i18n="reg.code.hint">Enter the 6-digit code shown in your FilaMan Dashboard.</p>
                 </div>
                 
-                <button id="registerBtn" class="fm-btn fm-btn-primary">Register Device</button>
+                <button id="registerBtn" class="fm-btn fm-btn-primary" data-i18n="reg.btn">Register Device</button>
                 <div id="statusMessage" style="margin-top: 1.5rem;"></div>
             </div>
 
             <div class="fm-card">
-                <h2>General Settings</h2>
+                <h2 data-i18n="gen.title">General Settings</h2>
                 
                 <div class="fm-form-group" style="margin-top: 1rem;">
-                    <label class="fm-label" for="languageSelect">Display Language</label>
+                    <label class="fm-label" for="languageSelect" data-i18n="gen.lang">Display Language</label>
                     <select id="languageSelect" class="fm-input">
                         <option value="en">English</option>
                         <option value="de">Deutsch</option>
@@ -71,78 +72,86 @@
             </div>
 
             <div class="fm-card">
-                <h2>Display Settings</h2>
+                <h2 data-i18n="disp.title">Display Settings</h2>
 
                 <div class="fm-form-group" style="margin-top: 1rem;">
-                    <label class="fm-label" for="sleepTimeoutSelect">OLED Sleep Timeout</label>
+                    <label class="fm-label" for="sleepTimeoutSelect" data-i18n="disp.sleep">OLED Sleep Timeout</label>
                     <select id="sleepTimeoutSelect" class="fm-input">
-                        <option value="0">Disabled (always on)</option>
-                        <option value="30">30 seconds</option>
-                        <option value="60">1 minute</option>
-                        <option value="120">2 minutes</option>
-                        <option value="300">5 minutes</option>
-                        <option value="600">10 minutes</option>
+                        <option value="0" data-i18n="disp.off">Disabled (always on)</option>
+                        <option value="30" data-i18n="disp.30">30 seconds</option>
+                        <option value="60" data-i18n="disp.60">1 minute</option>
+                        <option value="120" data-i18n="disp.120">2 minutes</option>
+                        <option value="300" data-i18n="disp.300">5 minutes</option>
+                        <option value="600" data-i18n="disp.600">10 minutes</option>
                     </select>
-                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Display wakes automatically on weight change or NFC tag read.</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;" data-i18n="disp.hint">Display wakes automatically on weight change or NFC tag read.</p>
                 </div>
                 <div id="sleepStatusMessage" style="margin-top: 0.5rem;"></div>
             </div>
 
             <div class="fm-card">
-                <h2>NFC Settings</h2>
+                <h2 data-i18n="nfc.title">NFC Settings</h2>
 
                 <div class="fm-form-group" style="margin-top: 1rem;">
                     <label class="fm-label" for="nfcStableOnly">
-                        <input type="checkbox" id="nfcStableOnly"> Read NFC only when the weight is stable
+                        <input type="checkbox" id="nfcStableOnly"> <span data-i18n="nfc.label">Read NFC only when the weight is stable</span>
                     </label>
-                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Off by default. The NFC reader's radio field can disturb the scale (weight jitter of several grams). When enabled, the reader only polls in short windows while the weight is stable and is switched off otherwise. A tag can then take up to about 10 seconds to be detected. Applies immediately, no restart needed.</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;" data-i18n="nfc.hint">Off by default. The NFC reader's radio field can disturb the scale (weight jitter of several grams). When enabled, the reader only polls in short windows while the weight is stable and is switched off otherwise. A tag can then take up to about 10 seconds to be detected. Applies immediately, no restart needed.</p>
                 </div>
                 <div id="nfcStableStatusMessage" style="margin-top: 0.5rem;"></div>
             </div>
 
             <div class="fm-card">
-                <h2>Touch Button</h2>
+                <h2 data-i18n="touch.title">Touch Button</h2>
                 <div class="fm-form-group" style="margin-top: 1rem;">
                     <label class="fm-label" for="spoolFullGesture">
-                        <input type="checkbox" id="spoolFullGesture"> Spool full: long press sets the empty weight
+                        <input type="checkbox" id="spoolFullGesture"> <span data-i18n="touch.label">Spool full: long press sets the empty weight</span>
                     </label>
-                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Off by default. Hold the touch button for 1.5 s with a spool tag read and a stable weight, then tap again within 5 s to store the current weight as the spool's empty weight (tare) in FilaMan. A short press always tares the scale. Applies immediately, no restart needed.</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;" data-i18n="touch.hint">Off by default. Hold the touch button for 1.5 s with a spool tag read and a stable weight, then tap again within 8 s to store the current weight as the spool's empty weight (tare) in FilaMan. A short press always tares the scale. Applies immediately, no restart needed.</p>
                 </div>
                 <div id="spoolFullStatusMessage" style="margin-top: 0.5rem;"></div>
             </div>
 
             <div class="fm-card">
-                <h2>WiFi Settings</h2>
+                <h2 data-i18n="wifiset.title">WiFi Settings</h2>
 
                 <div class="fm-form-group" style="margin-top: 1rem;">
-                    <label class="fm-label" for="txPowerSelect">WiFi Transmit Power</label>
+                    <label class="fm-label" for="txPowerSelect" data-i18n="wifiset.power">WiFi Transmit Power</label>
                     <select id="txPowerSelect" class="fm-input">
-                        <option value="195">19.5 dBm (default, maximum range)</option>
-                        <option value="170">17 dBm</option>
-                        <option value="150">15 dBm</option>
-                        <option value="130">13 dBm</option>
-                        <option value="110">11 dBm</option>
-                        <option value="85">8.5 dBm (lowest)</option>
+                        <option value="195" data-i18n="wifiset.p195">19.5 dBm (default, maximum range)</option>
+                        <option value="170" data-i18n="wifiset.p170">17 dBm</option>
+                        <option value="150" data-i18n="wifiset.p150">15 dBm</option>
+                        <option value="130" data-i18n="wifiset.p130">13 dBm</option>
+                        <option value="110" data-i18n="wifiset.p110">11 dBm</option>
+                        <option value="85" data-i18n="wifiset.p85">8.5 dBm (lowest)</option>
                     </select>
-                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Only lower this if your router keeps dropping the device, or if it sits right next to the access point. Applies immediately, no restart needed.</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;" data-i18n="wifiset.hint">Only lower this if your router keeps dropping the device, or if it sits right next to the access point. Applies immediately, no restart needed.</p>
                 </div>
                 <div id="txPowerStatusMessage" style="margin-top: 0.5rem;"></div>
             </div>
 
             <div class="fm-card">
-                <h2>Buzzer</h2>
-                <div class="fm-form-group" style="margin-top: 1rem;">
-                    <label class="fm-label" for="buzzerEnabled">
-                        <input type="checkbox" id="buzzerEnabled"> Enable buzzer (acoustic feedback)
-                    </label>
-                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Optional passive piezo disc. Connect it between the chosen GPIO and GND, no resistor needed. Off by default.</p>
+                <h2 data-i18n="bz.title">Buzzer</h2>
+                <p class="fm-hint" data-i18n="bz.intro">Optional passive piezo disc for acoustic feedback.</p>
+
+                <div class="fm-grid-2">
+                    <div class="fm-form-group">
+                        <label class="fm-label" for="buzzerEnabled" data-i18n="bz.enable">Enable buzzer</label>
+                        <label class="fm-switch">
+                            <input type="checkbox" id="buzzerEnabled">
+                            <span class="fm-switch-track"></span>
+                            <span class="fm-switch-text">Off</span>
+                        </label>
+                    </div>
+                    <div class="fm-form-group">
+                        <label class="fm-label" for="buzzerPin" data-i18n="bz.gpio">GPIO pin</label>
+                        <select id="buzzerPin" class="fm-input"></select>
+                    </div>
                 </div>
-                <div class="fm-form-group">
-                    <label class="fm-label" for="buzzerPin">GPIO</label>
-                    <select id="buzzerPin" class="fm-input"></select>
-                </div>
+                <p class="fm-hint" data-i18n="bz.wiring">Wiring: connect the piezo disc between the chosen GPIO and GND. No resistor needed.</p>
+
                 <div id="buzzerEvents"></div>
-                <button id="buzzerSaveBtn" class="fm-btn" style="margin-top: 1rem;">Save</button>
+                <button id="buzzerSaveBtn" class="fm-btn fm-btn-primary" data-i18n="common.save">Save</button>
                 <div id="buzzerStatusMessage" style="margin-top: 0.5rem;"></div>
             </div>
         </main>
@@ -163,10 +172,23 @@
             .then(response => response.json())
             .then(data => {
                 document.getElementById('languageSelect').value = data.lang;
+                setLang(data.lang);
             })
             .catch(error => console.error('Error fetching language:', error));
 
+        document.getElementById('languageSelect').value = getLang();
+
+        // Registration status text comes from the server in English; translate it here
+        function renderReg() {
+            const el = document.getElementById('regStatus');
+            if (!el.dataset.reg) el.dataset.reg = el.textContent.trim() === 'Registered' ? '1' : '0';
+            el.textContent = t(el.dataset.reg === '1' ? 'reg.yes' : 'reg.no');
+        }
+        renderReg();
+
         document.getElementById('languageSelect').addEventListener('change', function() {
+            // Switch the web UI immediately, then store the setting on the device
+            setLang(this.value);
             fetch('/api/language', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -206,13 +228,13 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    msg.textContent = 'Saved.';
+                    msg.textContent = t('common.saved');
                     msg.style.color = 'var(--success-text)';
                     setTimeout(() => { msg.textContent = ''; }, 2000);
                 }
             })
             .catch(error => {
-                msg.textContent = 'Error saving setting.';
+                msg.textContent = t('common.saveErr');
                 msg.style.color = 'var(--error-text)';
                 console.error('Error saving display settings:', error);
             });
@@ -234,16 +256,16 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    msg.textContent = 'Saved.';
+                    msg.textContent = t('common.saved');
                     msg.style.color = 'var(--success-text)';
                     setTimeout(() => { msg.textContent = ''; }, 2000);
                 } else {
-                    msg.textContent = 'Error saving setting.';
+                    msg.textContent = t('common.saveErr');
                     msg.style.color = 'var(--error-text)';
                 }
             })
             .catch(error => {
-                msg.textContent = 'Error saving setting.';
+                msg.textContent = t('common.saveErr');
                 msg.style.color = 'var(--error-text)';
                 console.error('Error saving NFC setting:', error);
             });
@@ -265,16 +287,16 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    msg.textContent = 'Saved.';
+                    msg.textContent = t('common.saved');
                     msg.style.color = 'var(--success-text)';
                     setTimeout(() => { msg.textContent = ''; }, 2000);
                 } else {
-                    msg.textContent = 'Error saving setting.';
+                    msg.textContent = t('common.saveErr');
                     msg.style.color = 'var(--error-text)';
                 }
             })
             .catch(error => {
-                msg.textContent = 'Error saving setting.';
+                msg.textContent = t('common.saveErr');
                 msg.style.color = 'var(--error-text)';
                 console.error('Error saving spool-full setting:', error);
             });
@@ -304,23 +326,34 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    msg.textContent = 'Saved.';
+                    msg.textContent = t('common.saved');
                     msg.style.color = 'var(--success-text)';
                     setTimeout(() => { msg.textContent = ''; }, 2000);
                 } else {
-                    msg.textContent = 'Error saving setting.';
+                    msg.textContent = t('common.saveErr');
                     msg.style.color = 'var(--error-text)';
                 }
             })
             .catch(error => {
-                msg.textContent = 'Error saving setting.';
+                msg.textContent = t('common.saveErr');
                 msg.style.color = 'var(--error-text)';
                 console.error('Error saving wifi power:', error);
             });
         });
 
         // Buzzer
-        const BUZZER_EVENTS = [['tag', 'Tag detected'], ['weight', 'Weight sent'], ['error', 'Error']];
+        // Schalter-Beschriftung (An/Aus) folgt dem Zustand
+        function syncSwitchTexts() {
+            document.querySelectorAll('.fm-switch').forEach(sw => {
+                const cb = sw.querySelector('input[type=checkbox]');
+                const txt = sw.querySelector('.fm-switch-text');
+                if (cb && txt) txt.textContent = t(cb.checked ? 'bz.on' : 'bz.off');
+            });
+        }
+        document.addEventListener('change', e => { if (e.target.closest && e.target.closest('.fm-switch')) syncSwitchTexts(); });
+        document.addEventListener('fm-lang-change', () => setTimeout(syncSwitchTexts, 0));
+        const BUZZER_EVENTS = ['tag', 'weight', 'error'];
+        let buzzerAllowedPins = null;
         function buzzerEventCfg(key) {
             const g = id => document.getElementById('bz_' + key + '_' + id);
             return {
@@ -341,38 +374,52 @@
             msg.style.color = ok ? 'var(--success-text)' : 'var(--error-text)';
             if (ok) setTimeout(() => { msg.textContent = ''; }, 2000);
         }
+        // Current form state in the same shape as the /api/buzzer GET response
+        function buzzerCollect() {
+            const events = {};
+            BUZZER_EVENTS.forEach(key => { events[key] = buzzerEventCfg(key); });
+            return { enabled: document.getElementById('buzzerEnabled').checked, pin: buzzerPinValue(), allowedPins: buzzerAllowedPins, events: events };
+        }
         function buzzerBuildUi(data) {
+            buzzerAllowedPins = data.allowedPins;
             const sel = document.getElementById('buzzerPin');
-            sel.innerHTML = '<option value="-1">- none -</option>' +
+            sel.innerHTML = '<option value="-1">' + t('bz.none') + '</option>' +
                 data.allowedPins.map(p => '<option value="' + p + '">GPIO ' + p + '</option>').join('');
             sel.value = String(data.pin);
             if (sel.value !== String(data.pin)) sel.value = '-1';
             document.getElementById('buzzerEnabled').checked = data.enabled;
+            setTimeout(syncSwitchTexts, 0);
             const box = document.getElementById('buzzerEvents');
             box.innerHTML = '';
-            BUZZER_EVENTS.forEach(([key, label]) => {
+            BUZZER_EVENTS.forEach(key => {
                 const e = data.events[key];
+                const id = (name) => 'bz_' + key + '_' + name;
+                const num = (name, labelKey, min, max, step, val) =>
+                    '<div class="fm-form-group"><label class="fm-label" for="' + id(name) + '">' + t(labelKey) + '</label>' +
+                    '<input type="number" id="' + id(name) + '" class="fm-input" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></div>';
                 const div = document.createElement('div');
-                div.className = 'fm-form-group';
-                div.style.marginTop = '1rem';
-                const num = (id, name, min, max, step, val) =>
-                    '<label style="display:block;margin-top:0.3rem;font-size:0.85rem;">' + name +
-                    ' <input type="number" id="bz_' + key + '_' + id + '" class="fm-input" style="width:6rem;display:inline-block;" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
+                div.className = 'fm-subcard';
                 div.innerHTML =
-                    '<label class="fm-label"><input type="checkbox" id="bz_' + key + '_enabled"' + (e.enabled ? ' checked' : '') + '> ' + label + '</label>' +
-                    num('count', 'Beeps (1-5)', 1, 5, 1, e.count) +
-                    '<label style="display:block;margin-top:0.3rem;font-size:0.85rem;">Pitch (Hz) ' +
-                    '<input type="range" id="bz_' + key + '_freqRange" min="500" max="5000" step="50" value="' + e.freq + '" style="vertical-align:middle;"> ' +
-                    '<input type="number" id="bz_' + key + '_freq" class="fm-input" style="width:6rem;display:inline-block;" min="500" max="5000" step="50" value="' + e.freq + '"></label>' +
-                    num('durationMs', 'Duration (ms)', 30, 1000, 10, e.durationMs) +
-                    num('pauseMs', 'Pause (ms)', 30, 1000, 10, e.pauseMs) +
-                    '<button type="button" class="fm-btn" id="bz_' + key + '_test" style="margin-top:0.5rem;">Test</button>';
+                    '<div class="fm-subcard-head">' +
+                        '<div><h3>' + t('bz.ev.' + key) + '</h3><p class="fm-hint">' + t('bz.ev.' + key + '.desc') + '</p></div>' +
+                        '<label class="fm-switch fm-switch-compact"><input type="checkbox" id="' + id('enabled') + '"' + (e.enabled ? ' checked' : '') + '>' +
+                        '<span class="fm-switch-track"></span><span class="fm-switch-text">' + t(e.enabled ? 'bz.on' : 'bz.off') + '</span></label>' +
+                    '</div>' +
+                    '<div class="fm-grid-2">' +
+                        num('count', 'bz.count', 1, 5, 1, e.count) +
+                        '<div class="fm-form-group"><label class="fm-label" for="' + id('freq') + '">' + t('bz.pitch') + '</label>' +
+                        '<div class="fm-range-row"><input type="range" id="' + id('freqRange') + '" min="500" max="5000" step="50" value="' + e.freq + '">' +
+                        '<input type="number" id="' + id('freq') + '" class="fm-input" min="500" max="5000" step="50" value="' + e.freq + '"></div></div>' +
+                        num('durationMs', 'bz.duration', 30, 1000, 10, e.durationMs) +
+                        num('pauseMs', 'bz.pause', 30, 1000, 10, e.pauseMs) +
+                    '</div>' +
+                    '<button type="button" class="fm-btn fm-btn-outline" id="' + id('test') + '">' + t('bz.test') + '</button>';
                 box.appendChild(div);
-                const range = document.getElementById('bz_' + key + '_freqRange');
-                const freq = document.getElementById('bz_' + key + '_freq');
+                const range = document.getElementById(id('freqRange'));
+                const freq = document.getElementById(id('freq'));
                 range.addEventListener('input', () => { freq.value = range.value; });
                 freq.addEventListener('input', () => { range.value = freq.value; });
-                document.getElementById('bz_' + key + '_test').addEventListener('click', () => {
+                document.getElementById(id('test')).addEventListener('click', () => {
                     const body = Object.assign({ event: key, pin: buzzerPinValue() }, buzzerEventCfg(key));
                     delete body.enabled;
                     fetch('/api/buzzer-test', {
@@ -381,8 +428,8 @@
                         body: JSON.stringify(body)
                     })
                     .then(r => r.json())
-                    .then(d => { if (!d.success) buzzerMsg('Select a GPIO first.', false); else buzzerMsg('', true); })
-                    .catch(() => buzzerMsg('Error playing test.', false));
+                    .then(d => { if (!d.success) buzzerMsg(t('bz.selectPin'), false); else buzzerMsg('', true); })
+                    .catch(() => buzzerMsg(t('bz.testErr'), false));
                 });
             });
         }
@@ -391,17 +438,24 @@
             .then(buzzerBuildUi)
             .catch(error => console.error('Error fetching buzzer:', error));
 
+        // Language switched: re-translate everything incl. the generated buzzer UI (keeps unsaved edits)
+        document.addEventListener('fm-lang-change', (ev) => {
+            document.getElementById('languageSelect').value = ev.detail;
+            renderReg();
+            if (buzzerAllowedPins) buzzerBuildUi(buzzerCollect());
+        });
+
         document.getElementById('buzzerSaveBtn').addEventListener('click', () => {
             const events = {};
-            BUZZER_EVENTS.forEach(([key]) => { events[key] = buzzerEventCfg(key); });
+            BUZZER_EVENTS.forEach(key => { events[key] = buzzerEventCfg(key); });
             fetch('/api/buzzer', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ enabled: document.getElementById('buzzerEnabled').checked, pin: buzzerPinValue(), events: events })
             })
             .then(r => r.json())
-            .then(d => buzzerMsg(d.success ? 'Saved.' : 'Error saving setting (select a GPIO).', d.success))
-            .catch(() => buzzerMsg('Error saving setting.', false));
+            .then(d => buzzerMsg(d.success ? t('common.saved') : t('bz.saveErrPin'), d.success))
+            .catch(() => buzzerMsg(t('common.saveErr'), false));
         });
 
         document.getElementById('registerBtn').addEventListener('click', () => {
@@ -410,12 +464,12 @@
             const statusMessage = document.getElementById('statusMessage');
 
             if (!url || !code) {
-                statusMessage.textContent = 'Please provide both URL and Code';
+                statusMessage.textContent = t('reg.needBoth');
                 statusMessage.style.color = 'var(--error-text)';
                 return;
             }
 
-            statusMessage.textContent = 'Registering device...';
+            statusMessage.textContent = t('reg.running');
             statusMessage.style.color = 'var(--text-muted)';
 
             fetch('/api/register', {
@@ -428,16 +482,16 @@
                 if (data.success) {
                     // 202 Accepted: Registrierung wurde nur eingereiht. Das
                     // tatsaechliche Ergebnis kommt per WebSocket ('registerResult').
-                    statusMessage.textContent = 'Registering device...';
+                    statusMessage.textContent = t('reg.running');
                     statusMessage.style.color = 'var(--text-muted)';
                 } else {
-                    statusMessage.textContent = 'Registration failed. Please check your code and URL.';
+                    statusMessage.textContent = t('reg.failed');
                     statusMessage.style.color = 'var(--error-text)';
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                statusMessage.textContent = 'Network error. Please check connection.';
+                statusMessage.textContent = t('reg.net');
                 statusMessage.style.color = 'var(--error-text)';
             });
         });
@@ -451,18 +505,18 @@
                 if (data.type === 'heartbeat') {
                     const dot = document.getElementById('filamanDot');
                     dot.className = data.filaman_connected ? 'status-dot online' : 'status-dot offline';
-                    document.getElementById('ramStatus').textContent = data.freeHeap + ' KB free';
+                    document.getElementById('ramStatus').textContent = data.freeHeap + ' ' + t('status.kbFree');
                 }
                 else if (data.type === 'registerResult') {
                     // Die Registrierung laeuft asynchron im API-Task; /api/register
                     // antwortet sofort mit 202, das Ergebnis kommt hier an.
                     const statusMessage = document.getElementById('statusMessage');
                     if (data.success) {
-                        statusMessage.textContent = 'Registration successful!';
+                        statusMessage.textContent = t('reg.ok');
                         statusMessage.style.color = 'var(--success-text)';
                         setTimeout(() => location.reload(), 2000);
                     } else {
-                        statusMessage.textContent = 'Registration failed. Please check your code and URL.';
+                        statusMessage.textContent = t('reg.failed');
                         statusMessage.style.color = 'var(--error-text)';
                     }
                 }

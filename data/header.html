@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FilaMan - Filament Management Tool</title>
+    <title data-i18n="title.index">FilaMan - Filament Management Tool</title>
     <link rel="icon" type="image/png" href="/favicon.ico">
     <link rel="stylesheet" href="style.css">
+    <script src="/i18n.js"></script>
     <script>
         fetch('/version.txt')
             .then(response => response.text())
@@ -28,10 +29,10 @@
             </div>
         </div>
         <nav style="display: flex; gap: 1rem;">
-            <a href="/">Start</a>
-            <a href="/waage">Scale</a>
-            <a href="/setup">Setup</a>
-            <a href="/upgrade">Upgrade</a>
+            <a href="/" data-i18n="nav.start">Start</a>
+            <a href="/waage" data-i18n="nav.scale">Scale</a>
+            <a href="/setup" data-i18n="nav.setup">Setup</a>
+            <a href="/upgrade" data-i18n="nav.upgrade">Upgrade</a>
         </nav>
         <div class="status-container">
             <div class="status-item">

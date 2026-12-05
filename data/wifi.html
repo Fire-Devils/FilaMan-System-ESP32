@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FilaMan - WiFi Info</title>
+    <title data-i18n="title.wifi">FilaMan - WiFi Info</title>
     <link rel="icon" type="image/png" href="/favicon.ico">
     <link rel="stylesheet" href="style.css">
+    <script src="/i18n.js"></script>
 </head>
 <body>
     <div class="fm-page">
@@ -17,15 +18,15 @@
                 </div>
             </div>
             <nav class="fm-nav">
-                <a href="/">Start</a>
-                <a href="/waage">Scale</a>
-                <a href="/setup">Setup</a>
-                <a href="/upgrade">Upgrade</a>
+                <a href="/" data-i18n="nav.start">Start</a>
+                <a href="/waage" data-i18n="nav.scale">Scale</a>
+                <a href="/setup" data-i18n="nav.setup">Setup</a>
+                <a href="/upgrade" data-i18n="nav.upgrade">Upgrade</a>
             </nav>
             <div class="sidebar-status">
                 <div class="status-item">
                     <span class="status-dot" id="filamanDot"></span>
-                    <span>System Sync</span>
+                    <span data-i18n="status.sync">System Sync</span>
                 </div>
                 <div class="status-item">
                     <span id="ramStatus"></span>
@@ -35,19 +36,16 @@
 
         <main class="fm-main">
             <header>
-                <h1>WiFi Configuration</h1>
-                <p>Connection status and network management.</p>
+                <h1 data-i18n="wifi.h1">WiFi Configuration</h1>
+                <p data-i18n="wifi.sub">Connection status and network management.</p>
             </header>
 
             <div class="fm-card">
-                <h2>Connected</h2>
-                <p>Your device is currently connected to WiFi and operating normally.</p>
-                <p>
-                    To change network settings or connect to a different access point, 
-                    please use the hardware reset button (if available) or the WiFi manager portal.
-                </p>
+                <h2 data-i18n="wifi.connected">Connected</h2>
+                <p data-i18n="wifi.p1">Your device is currently connected to WiFi and operating normally.</p>
+                <p data-i18n="wifi.p2">To change network settings or connect to a different access point.</p>
                 <div style="margin-top: 1.5rem;">
-                    <span class="status-pill">Connected via Station Mode</span>
+                    <span class="status-pill" data-i18n="wifi.pill">Connected via Station Mode</span>
                 </div>
             </div>
         </main>
@@ -72,7 +70,7 @@
                 if (data.type === 'heartbeat') {
                     const dot = document.getElementById('filamanDot');
                     dot.className = data.filaman_connected ? 'status-dot online' : 'status-dot offline';
-                    document.getElementById('ramStatus').textContent = data.freeHeap + ' KB free';
+                    document.getElementById('ramStatus').textContent = data.freeHeap + ' ' + t('status.kbFree');
                 }
             };
             ws.onclose = () => setTimeout(connectWebSocket, 2000);

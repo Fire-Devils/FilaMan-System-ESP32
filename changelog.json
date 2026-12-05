@@ -4,8 +4,12 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
-        "de": [],
-        "en": []
+        "de": [
+          { "type": "change", "text": "Die Weboberfläche der Waage erscheint jetzt in der eingestellten Sprache (Deutsch/Englisch). Auswahllisten und die Summer-Einstellungen sind übersichtlicher gestaltet." }
+        ],
+        "en": [
+          { "type": "change", "text": "The scale's web interface now appears in the selected language (German/English). Dropdowns and the buzzer settings have a clearer layout." }
+        ]
       }
     },
     {
