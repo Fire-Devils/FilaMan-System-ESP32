@@ -11,7 +11,10 @@ enum BuzzerEvent : uint8_t {
     BEEP_TAG_DETECTED = 0,
     BEEP_WEIGHT_SENT  = 1,
     BEEP_ERROR        = 2,
-    BEEP_EVENT_COUNT  = 3
+    BEEP_WRITE_OK     = 3,
+    BEEP_WRITE_ERROR  = 4,
+    BEEP_WRITE_NO_TAG = 5,
+    BEEP_EVENT_COUNT  = 6
 };
 
 struct BuzzerEventCfg {
@@ -38,6 +41,6 @@ size_t buzzerAllowedPins(const int8_t** pins);        // Whitelist fuer dieses T
 void buzzerClamp(BuzzerEventCfg& c);
 bool buzzerSaveConfig(const BuzzerConfig& cfg);       // klemmt, prueft Pin, speichert in NVS
 void buzzerConfigToJson(JsonObject o);
-const char* buzzerEventKey(BuzzerEvent e);            // "tag" | "weight" | "error"
+const char* buzzerEventKey(BuzzerEvent e);            // "tag" | "weight" | "error" | "write" | "writeError" | "writeNoTag"
 
 #endif

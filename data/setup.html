@@ -352,7 +352,7 @@
         }
         document.addEventListener('change', e => { if (e.target.closest && e.target.closest('.fm-switch')) syncSwitchTexts(); });
         document.addEventListener('fm-lang-change', () => setTimeout(syncSwitchTexts, 0));
-        const BUZZER_EVENTS = ['tag', 'weight', 'error'];
+        const BUZZER_EVENTS = ['tag', 'weight', 'error', 'write', 'writeError', 'writeNoTag'];
         let buzzerAllowedPins = null;
         function buzzerEventCfg(key) {
             const g = id => document.getElementById('bz_' + key + '_' + id);
