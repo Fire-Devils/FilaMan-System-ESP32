@@ -4,6 +4,14 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
+        "de": [],
+        "en": []
+      }
+    },
+    {
+      "version": "4.3.0",
+      "date": "2026-12-05",
+      "changes": {
         "de": [
           { "type": "feature", "text": "Optionaler Piezo-Summer für akustische Rückmeldung: Piepton, wenn ein Tag erkannt wurde, das Gewicht gesendet wurde oder ein Fehler auftrat. Anschluss und Töne lassen sich in den Einstellungen festlegen und probehören." }
         ],
