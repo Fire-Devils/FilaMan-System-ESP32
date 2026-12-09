@@ -4,6 +4,14 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
+        "de": [],
+        "en": []
+      }
+    },
+    {
+      "version": "4.3.3",
+      "date": "2026-12-09",
+      "changes": {
         "de": [
           { "type": "feature", "text": "Die Weboberfläche der Waage gibt es jetzt auch auf Russisch (danke an Pahentij). Das Display der Waage zeigt bei dieser Einstellung Englisch." }
         ],
