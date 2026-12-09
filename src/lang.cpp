@@ -161,7 +161,7 @@ static const char DE_NOSCALE_PROMPT[]    = "bereit...";
 // =====================================================================
 // String table: [StringID][Lang]
 // =====================================================================
-static const char* const stringTable[STR_COUNT][LANG_COUNT] = {
+static const char* const stringTable[STR_COUNT][2] = {
     // Boot / Init
     { EN_DISPLAY_INIT,     DE_DISPLAY_INIT },
     { EN_WIFI_INIT,        DE_WIFI_INIT },
@@ -247,7 +247,8 @@ static const char* const stringTable[STR_COUNT][LANG_COUNT] = {
 
 const char* tr(StringID id) {
     if (id >= STR_COUNT) return "???";
-    return stringTable[id][currentLang];
+    // Display texts exist only in EN/DE; other languages (RU) show English
+    return stringTable[id][currentLang == LANG_DE ? LANG_DE : LANG_EN];
 }
 
 void loadLanguage() {
@@ -270,5 +271,7 @@ void saveLanguage(Lang lang) {
 }
 
 const char* getLangCode() {
-    return (currentLang == LANG_DE) ? "de" : "en";
+    if (currentLang == LANG_DE) return "de";
+    if (currentLang == LANG_RU) return "ru";
+    return "en";
 }

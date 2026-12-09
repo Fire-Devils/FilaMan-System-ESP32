@@ -4,8 +4,12 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
-        "de": [],
-        "en": []
+        "de": [
+          { "type": "feature", "text": "Die Weboberfläche der Waage gibt es jetzt auch auf Russisch (danke an Pahentij). Das Display der Waage zeigt bei dieser Einstellung Englisch." }
+        ],
+        "en": [
+          { "type": "feature", "text": "The scale's web interface is now also available in Russian (thanks to Pahentij). With this setting the scale's display shows English." }
+        ]
       }
     },
     {

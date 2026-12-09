@@ -7,6 +7,7 @@
 enum Lang : uint8_t {
     LANG_EN = 0,
     LANG_DE = 1,
+    LANG_RU = 2,   // web UI only; the display falls back to English
     LANG_COUNT
 };
 
@@ -109,7 +110,7 @@ void loadLanguage();
 // Save language setting to NVS
 void saveLanguage(Lang lang);
 
-// Get current language as string ("en" or "de")
+// Get current language as string ("en", "de" or "ru")
 const char* getLangCode();
 
 #endif

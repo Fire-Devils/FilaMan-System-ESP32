@@ -280,6 +280,8 @@ void setupWebserver(AsyncWebServer &server) {
             saveLanguage(LANG_DE);
         } else if (lang == "en") {
             saveLanguage(LANG_EN);
+        } else if (lang == "ru") {
+            saveLanguage(LANG_RU);
         } else {
             request->send(400, "application/json", "{\"success\": false, \"error\": \"Invalid language\"}");
             return;
