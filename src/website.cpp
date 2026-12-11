@@ -341,6 +341,7 @@ void setupWebserver(AsyncWebServer &server) {
         doc["nfc"]["spool_id"] = activeSpoolId;
         doc["nfc"]["tag_uid"] = activeTagUuid;
         doc["nfc"]["bambu_tag"] = (bool)isBambuTag;
+        doc["nfc"]["anycubic_tag"] = (bool)isAnycubicTag;
         doc["gate"]["enabled"] = (bool)nfcStableOnly;
         doc["gate"]["closed"] = (bool)nfcGateClosed;
         doc["gate"]["rf_field_off"] = (bool)nfcRfFieldOff;

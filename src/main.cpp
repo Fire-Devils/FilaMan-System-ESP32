@@ -234,7 +234,7 @@ void loop() {
           spoolFullArmUntil = 0;
           bool stable = weightCounterToApi > 3 && lastWeight > 5;
           if ((nfcReaderState == NFC_READ_SUCCESS || nfcReaderState == NFC_WRITE_SUCCESS) && activeTagUuid.length() > 0 && stable) {
-            sendSpoolFullAsync(isBambuTag ? 0 : activeSpoolId.toInt(), activeTagUuid, (float)lastWeight, false);
+            sendSpoolFullAsync((isBambuTag || isAnycubicTag) ? 0 : activeSpoolId.toInt(), activeTagUuid, (float)lastWeight, false);
             oledDisplayText("Sending...", 2);
             oledSetPriority(DISPLAY_PRIORITY_WARNING, 1500);
           } else {
@@ -367,9 +367,9 @@ void loop() {
         tagProcessed = true;
 
         // Check if it's a Bambu tag - if so, send only UUID without spoolId
-        if (isBambuTag) {
+        if (isBambuTag || isAnycubicTag) {
           sendWeightAsync(0, activeTagUuid, weight);
-          Serial.println("Bambu weight queued for FilaMan (UUID only)");
+          Serial.println("UID-only (Bambu/Anycubic) weight queued for FilaMan (UUID only)");
         } else {
           // Normal NTAG: send spoolId + UUID
           int sId = activeSpoolId.toInt();

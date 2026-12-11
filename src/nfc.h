@@ -40,6 +40,7 @@ extern volatile bool nfcWriteInProgress;
 extern volatile bool scanRequestActive;
 extern volatile bool tagProcessed;
 extern volatile bool isBambuTag;
+extern volatile bool isAnycubicTag;
 extern volatile bool nfcReadingTaskSuspendRequest; // Reader-Task per Flag anhalten (statt vTaskSuspend)
 extern volatile bool nfcStableOnly;                // Einstellung "NFC nur bei stabilem Gewicht" (Standard: false)
 extern volatile bool nfcRfFieldOff;                 // true = PN532-Funkfeld aus (Gate zu)

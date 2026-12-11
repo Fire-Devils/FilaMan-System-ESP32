@@ -39,6 +39,7 @@ String nfcJsonData = "";
 volatile bool tagProcessed = false;
 extern uint8_t weightSend;  // main.cpp
 volatile bool isBambuTag = false;
+volatile bool isAnycubicTag = false;
 volatile bool nfcReadingTaskSuspendRequest = false;
 volatile bool nfcReadingTaskSuspendState = false;
 volatile bool nfcStableOnly = false;        // Einstellung "NFC nur bei stabilem Gewicht" (Standard aus), siehe updateNfcGate in scale.cpp
@@ -132,6 +133,96 @@ bool detectBambuTag(const uint8_t* uid, uint8_t uidLength) {
     // Set normal read success state - isBambuTag flag is set for later use
     nfcReaderState = NFC_READ_SUCCESS;
 
+    return true;
+}
+
+
+bool robustPageRead(uint8_t page, uint8_t* buffer);
+
+// ##### Anycubic Tag (read-only) #####
+// NTAG213, page 4 = 7B 00 64|65 00. All numbers little endian. Never written.
+static bool isAnycubicPage4(const uint8_t* p) {
+    return p[0] == 0x7B && p[1] == 0x00 && (p[2] == 0x64 || p[2] == 0x65);
+}
+
+// Copy `len` bytes of ASCII from src into out (size len+1), NUL-terminated, '?' -> ' ', stops at first NUL
+static void anycubicCopyString(const uint8_t* src, size_t len, char* out) {
+    size_t n = 0;
+    for (; n < len && src[n] != 0 && n < len; n++) {
+        out[n] = (src[n] >= 0x20 && src[n] < 0x7F) ? (char)src[n] : ' ';
+        if (out[n] == '?') out[n] = ' ';
+    }
+    out[n] = 0;
+}
+
+static uint16_t anycubicU16(const uint8_t* p) { return (uint16_t)(p[0] | (p[1] << 8)); }
+
+// data: buffer holding pages starting at page 4 (size dataSize). Returns true if tag is Anycubic (state is set).
+static bool tryReadAnycubicTag(uint8_t* data, uint16_t dataSize, const String& uidString) {
+    const uint8_t LAST_PAGE = 0x1f;
+    if (dataSize < (LAST_PAGE - 4 + 1) * 4) return false;
+    if (!robustPageRead(4, data) || !isAnycubicPage4(data)) return false;
+
+    for (uint8_t pg = 5; pg <= LAST_PAGE; pg++) {
+        if (!robustPageRead(pg, data + (pg - 4) * 4)) {
+            Serial.printf("Anycubic: failed to read page %d\n", pg);
+            buzzerPlay(BEEP_ERROR);
+            oledShowProgressBar(1, 1, tr(STR_FAILURE), tr(STR_TAG_READ_ERROR));
+            oledSetPriority(DISPLAY_PRIORITY_WARNING, 2000);
+            nfcReaderState = NFC_READ_ERROR;
+            clearLastSpool();
+            return true;
+        }
+        yield();
+        esp_task_wdt_reset();
+        vTaskDelay(pdMS_TO_TICKS(2));
+    }
+
+    #define ACPG(pg) (data + ((pg) - 4) * 4)
+    int version = (data[2] == 0x65) ? 2 : 1;
+    char sku[21], manu[21], mat[21];
+    anycubicCopyString(ACPG(0x05), 20, sku);
+    anycubicCopyString(ACPG(0x0a), 20, manu);
+    anycubicCopyString(ACPG(0x0f), 20, mat);
+    const uint8_t* c = ACPG(0x14);  // A,B,G,R
+    char colorHex[7];
+    snprintf(colorHex, sizeof(colorHex), "%02X%02X%02X", c[3], c[2], c[1]);
+    uint16_t nozMin = anycubicU16(ACPG(0x18)), nozMax = anycubicU16(ACPG(0x18) + 2);
+    uint16_t bedMin = anycubicU16(ACPG(0x1d)), bedMax = anycubicU16(ACPG(0x1d) + 2);
+    uint16_t diam = anycubicU16(ACPG(0x1e)), length = anycubicU16(ACPG(0x1e) + 2);
+    uint16_t weight = anycubicU16(ACPG(0x1f));
+
+    Serial.printf("Detected Anycubic tag (v%d)\n", version);
+    Serial.printf("  UID: %s\n  SKU: %s\n  Manufacturer: %s\n  Material: %s\n  Color: #%s\n", uidString.c_str(), sku, manu, mat, colorHex);
+    Serial.printf("  Nozzle: %u-%u C, Bed: %u-%u C, Diameter: %.2f mm, Length: %u m, Weight: %u g\n", nozMin, nozMax, bedMin, bedMax, diam / 100.0f, length, weight);
+    Serial.println("  Pages 0x04..0x1f:");
+    for (uint8_t pg = 4; pg <= LAST_PAGE; pg++) {
+        const uint8_t* b = ACPG(pg);
+        Serial.printf("    %02x: %02x %02x %02x %02x\n", pg, b[0], b[1], b[2], b[3]);
+    }
+
+    isAnycubicTag = true;
+    activeTagUuid = uidString;
+    activeSpoolId = "";  // resolved by FilaMan via tag UID
+    rememberSpoolForLocation(activeSpoolId, activeTagUuid);
+
+    JsonDocument doc;
+    doc["vendor"] = "Anycubic";
+    doc["type"] = mat;
+    doc["color_hex"] = colorHex;
+    doc["sku"] = sku;
+    doc["diameter"] = diam / 100.0;
+    doc["weight"] = weight;
+    doc["min_temp"] = nozMin;
+    doc["max_temp"] = nozMax;
+    doc["bed_min_temp"] = bedMin;
+    doc["bed_max_temp"] = bedMax;
+    doc["protocol"] = "anycubic";
+    nfcJsonData = "";
+    serializeJson(doc, nfcJsonData);
+    #undef ACPG
+
+    nfcReaderState = NFC_READ_SUCCESS;
     return true;
 }
 
@@ -1631,6 +1722,7 @@ void scanRfidTask(void * parameter) {
           tagProcessed = false;
           weightSend = 0;  // Sendemerker mit zuruecksetzen, sonst wird der neu gelesene Tag nie gesendet (Display bleibt auf "Wiegen")
           isBambuTag = false;
+          isAnycubicTag = false;
           pauseMainTask = 0;
           lastRemainingShown = 0;  // Rest der vorherigen Spule nicht fuer den neuen Tag wiederverwenden
           oledClearPriority();
@@ -1659,6 +1751,7 @@ void scanRfidTask(void * parameter) {
         // Set the current tag as not processed
         tagProcessed = false;
         isBambuTag = false;
+        isAnycubicTag = false;
 
         // Wake display when a tag is detected
         oledResetActivityTimer();
@@ -1726,7 +1819,9 @@ void scanRfidTask(void * parameter) {
 
             uint16_t numPages = tagSize / 4;
 
-            for (uint16_t i = 4; i < 4+numPages; i++) {
+            bool anycubicHandled = tryReadAnycubicTag(data, tagSize, uidString);
+
+            for (uint16_t i = 4; !anycubicHandled && i < 4+numPages; i++) {
 
               if ((uint32_t)(i - 4) * 4 + 4 > tagSize) break; // Pufferschutz
 
@@ -1749,9 +1844,13 @@ void scanRfidTask(void * parameter) {
               vTaskDelay(pdMS_TO_TICKS(2)); // Reduced from 5ms to 2ms
             }
 
-            Serial.println("Tag reading completed, starting NDEF decode...");
+            if (!anycubicHandled) Serial.println("Tag reading completed, starting NDEF decode...");
 
-            if (!decodeNdefAndReturnJson(data, tagSize, uidString))
+            if (anycubicHandled)
+            {
+              // state already set by tryReadAnycubicTag
+            }
+            else if (!decodeNdefAndReturnJson(data, tagSize, uidString))
             {
               buzzerPlay(BEEP_ERROR);
               oledShowProgressBar(1, 1, tr(STR_FAILURE), tr(STR_UNKNOWN_TAG));
@@ -1853,6 +1952,7 @@ void scanRfidTask(void * parameter) {
         nfcReaderState = NFC_IDLE;
         tagProcessed = false;
         isBambuTag = false;
+        isAnycubicTag = false;
         Serial.println("Tag nach erfolgreichem Lesen entfernt - bereit für nächsten Tag");
       }
 
