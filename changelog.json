@@ -5,10 +5,10 @@
       "date": "",
       "changes": {
         "de": [
-          { "type": "feature", "text": "Die Waage erkennt jetzt Anycubic-RFID-Tags (ACE Pro) und liest Material, Farbe und Gewicht aus. Die Spule wird in FilaMan über die UID des Tags zugeordnet, wie bei Bambu-Tags. Der Tag wird nicht verändert." }
+          { "type": "feature", "text": "Die Waage erkennt jetzt Anycubic-RFID-Tags (ACE Pro) und liest Material, Farbe und Gewicht aus. Die Spule wird in FilaMan über die UID des Tags zugeordnet, wie bei Bambu-Tags. Auch „Aus Tag importieren“ beim Anlegen einer Spule in FilaMan funktioniert mit Anycubic-Tags. Der Tag wird nicht verändert." }
         ],
         "en": [
-          { "type": "feature", "text": "The scale now recognizes Anycubic RFID tags (ACE Pro) and reads material, color and weight. The spool is matched in FilaMan via the tag UID, like Bambu tags. The tag is never modified." }
+          { "type": "feature", "text": "The scale now recognizes Anycubic RFID tags (ACE Pro) and reads material, color and weight. The spool is matched in FilaMan via the tag UID, like Bambu tags. \"Import from tag\" when creating a spool in FilaMan also works with Anycubic tags. The tag is never modified." }
         ]
       }
     },

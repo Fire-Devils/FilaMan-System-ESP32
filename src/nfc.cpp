@@ -218,9 +218,18 @@ static bool tryReadAnycubicTag(uint8_t* data, uint16_t dataSize, const String& u
     doc["bed_min_temp"] = bedMin;
     doc["bed_max_temp"] = bedMax;
     doc["protocol"] = "anycubic";
+    doc["brand"] = "Anycubic";
+    doc["tag_uid"] = uidString;
     nfcJsonData = "";
     serializeJson(doc, nfcJsonData);
     #undef ACPG
+
+    if (scanRequestActive) {
+        scanRequestActive = false;
+        scanRequestStartedAtMs = 0;
+        sendTagDataAsync(nfcJsonData);
+        tagProcessed = true;   // main.cpp must not also send weight for this scan
+    }
 
     nfcReaderState = NFC_READ_SUCCESS;
     return true;
