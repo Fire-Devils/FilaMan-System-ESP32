@@ -130,6 +130,20 @@ bool detectBambuTag(const uint8_t* uid, uint8_t uidLength) {
     nfcJsonData = "";
     serializeJson(doc, nfcJsonData);
 
+    if (scanRequestActive) {
+        // Only the UID is readable: send brand + UID, no type (FilaMan would try to match a material "Bambu")
+        JsonDocument scanDoc;
+        scanDoc["brand"] = "Bambu Lab";
+        scanDoc["tag_uid"] = uidString;
+        scanDoc["protocol"] = "bambu";
+        String scanPayload;
+        serializeJson(scanDoc, scanPayload);
+        scanRequestActive = false;
+        scanRequestStartedAtMs = 0;
+        sendTagDataAsync(scanPayload);
+        tagProcessed = true;   // main.cpp must not also send weight for this scan
+    }
+
     // Set normal read success state - isBambuTag flag is set for later use
     nfcReaderState = NFC_READ_SUCCESS;
 
