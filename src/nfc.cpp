@@ -192,6 +192,15 @@ static bool tryReadAnycubicTag(uint8_t* data, uint16_t dataSize, const String& u
         vTaskDelay(pdMS_TO_TICKS(2));
     }
 
+    // FilaMan-Erweiterung: Seite 0x20 = "FMAN", Seite 0x21 = Spulen-ID (uint32 LE)
+    uint32_t fmanSpoolId = 0;
+    {
+        uint8_t fman[4] = {0}, fmanId[4] = {0};
+        if (robustPageRead(0x20, fman) && memcmp(fman, "FMAN", 4) == 0 && robustPageRead(0x21, fmanId)) {
+            fmanSpoolId = (uint32_t)fmanId[0] | ((uint32_t)fmanId[1] << 8) | ((uint32_t)fmanId[2] << 16) | ((uint32_t)fmanId[3] << 24);
+        }
+    }
+
     #define ACPG(pg) (data + ((pg) - 4) * 4)
     int version = (data[2] == 0x65) ? 2 : 1;
     char sku[21], manu[21], mat[21];
@@ -222,9 +231,15 @@ static bool tryReadAnycubicTag(uint8_t* data, uint16_t dataSize, const String& u
         Serial.printf("    %02x: %02x %02x %02x %02x\n", pg, b[0], b[1], b[2], b[3]);
     }
 
-    isAnycubicTag = true;
     activeTagUuid = uidString;
-    activeSpoolId = "";  // resolved by FilaMan via tag UID
+    if (fmanSpoolId > 0) {
+        isAnycubicTag = false;  // Spulen-ID auf dem Tag: Gewicht normal mit spool_id senden
+        activeSpoolId = String(fmanSpoolId);
+        Serial.printf("  FilaMan spool id on tag: %u\n", (unsigned)fmanSpoolId);
+    } else {
+        isAnycubicTag = true;
+        activeSpoolId = "";  // resolved by FilaMan via tag UID
+    }
     rememberSpoolForLocation(activeSpoolId, activeTagUuid);
 
     JsonDocument doc;
@@ -240,6 +255,7 @@ static bool tryReadAnycubicTag(uint8_t* data, uint16_t dataSize, const String& u
     if (bedMin > 0) doc["bed_min_temp"] = bedMin;
     if (bedMax > 0) doc["bed_max_temp"] = bedMax;
     doc["protocol"] = "anycubic";
+    if (fmanSpoolId > 0) doc["spool_id"] = fmanSpoolId;
     doc["brand"] = brand;
     doc["tag_uid"] = uidString;
     nfcJsonData = "";
@@ -1339,6 +1355,86 @@ bool decodeNdefAndReturnJson(const byte* encodedMessage, size_t bufferSize, Stri
   return true;
 }
 
+// ##### Anycubic Tag schreiben (roh, ohne NDEF) #####
+static void anycubicPutString(uint8_t* dst, const char* src, size_t len) {
+  memset(dst, 0, len);
+  if (src) strncpy((char*)dst, src, len);
+}
+// Zahl aus JSON lesen, egal ob als Zahl oder String ("190") geliefert
+static int anycubicJsonInt(JsonVariantConst v) {
+  if (v.is<const char*>()) return atoi(v.as<const char*>());
+  return v.as<int>();
+}
+static void anycubicPutU16(uint8_t* dst, uint32_t v) {
+  dst[0] = v & 0xFF;
+  dst[1] = (v >> 8) & 0xFF;
+}
+
+// Schreibt die Seiten 0x04..0x21 (Anycubic-Layout + FilaMan-Erweiterung FMAN/spool_id)
+static bool writeAnycubicTag(const char* payload, int spoolId) {
+  JsonDocument doc;
+  if (deserializeJson(doc, payload)) {
+    Serial.println("Anycubic write: invalid JSON payload");
+    return false;
+  }
+  const uint8_t FIRST_PAGE = 0x04, LAST_PAGE = 0x21;
+  uint8_t buf[(LAST_PAGE - FIRST_PAGE + 1) * 4];
+  memset(buf, 0, sizeof(buf));
+  #define ACW(pg) (buf + ((pg) - FIRST_PAGE) * 4)
+  buf[0] = 0x7B; buf[1] = 0x00; buf[2] = 0x65; buf[3] = 0x00;
+  anycubicPutString(ACW(0x05), doc["sku"] | "", 20);
+  anycubicPutString(ACW(0x0a), doc["brand"] | (doc["vendor"] | ""), 20);
+  anycubicPutString(ACW(0x0f), doc["type"] | "", 20);
+
+  String hex = doc["color_hex"] | "";
+  hex.replace("#", "");
+  uint32_t rgb = (uint32_t)strtoul(hex.c_str(), NULL, 16);
+  ACW(0x14)[0] = 0xFF;                 // A
+  ACW(0x14)[1] = rgb & 0xFF;           // B
+  ACW(0x14)[2] = (rgb >> 8) & 0xFF;    // G
+  ACW(0x14)[3] = (rgb >> 16) & 0xFF;   // R
+
+  anycubicPutU16(ACW(0x18),     anycubicJsonInt(doc["min_temp"]));
+  anycubicPutU16(ACW(0x18) + 2, anycubicJsonInt(doc["max_temp"]));
+  anycubicPutU16(ACW(0x1d),     anycubicJsonInt(doc["bed_min_temp"]));
+  anycubicPutU16(ACW(0x1d) + 2, anycubicJsonInt(doc["bed_max_temp"]));
+  float diam = doc["diameter"].is<const char*>() ? atof(doc["diameter"].as<const char*>()) : doc["diameter"].as<float>();
+  anycubicPutU16(ACW(0x1e),     diam > 0 ? (uint32_t)(diam * 100.0f + 0.5f) : 175);
+  anycubicPutU16(ACW(0x1e) + 2, anycubicJsonInt(doc["length"]));
+  anycubicPutU16(ACW(0x1f),     anycubicJsonInt(doc["weight"]));
+
+  // FilaMan-Erweiterung: "FMAN" + Spulen-ID (uint32 LE)
+  memcpy(ACW(0x20), "FMAN", 4);
+  uint32_t sid = (uint32_t)spoolId;
+  ACW(0x21)[0] = sid & 0xFF;
+  ACW(0x21)[1] = (sid >> 8) & 0xFF;
+  ACW(0x21)[2] = (sid >> 16) & 0xFF;
+  ACW(0x21)[3] = (sid >> 24) & 0xFF;
+
+  for (uint8_t pg = FIRST_PAGE; pg <= LAST_PAGE; pg++) {
+    if (!nfc.ntag2xx_WritePage(pg, ACW(pg))) {
+      Serial.printf("Anycubic write failed at page 0x%02X (tag write-protected?)\n", pg);
+      return false;
+    }
+    yield();
+    esp_task_wdt_reset();
+  }
+
+  // Verify: Seite 0x04 und 0x21 zuruecklesen
+  uint8_t chk[4];
+  if (!robustPageRead(0x04, chk) || memcmp(chk, ACW(0x04), 4) != 0) {
+    Serial.println("Anycubic write verify failed at page 0x04");
+    return false;
+  }
+  if (!robustPageRead(0x21, chk) || memcmp(chk, ACW(0x21), 4) != 0) {
+    Serial.println("Anycubic write verify failed at page 0x21");
+    return false;
+  }
+  #undef ACW
+  Serial.println("Anycubic tag written (FMAN spool id stored)");
+  return true;
+}
+
 void writeJsonToTag(void *parameter) {
   NfcWriteParameterType* params = (NfcWriteParameterType*)parameter;
 
@@ -1445,7 +1541,15 @@ void writeJsonToTag(void *parameter) {
     oledSetPriority(DISPLAY_PRIORITY_ACTION, 2000);
 
     // Schreibe die NDEF-Message auf den Tag
-    success = ntag2xx_WriteNDEF(params->payload);
+    bool writeAnycubic = false;
+    if (params->tagType && params->spoolId > 0) {
+      JsonDocument protoDoc;
+      if (!deserializeJson(protoDoc, params->payload)) {
+        writeAnycubic = (strcmp(protoDoc["protocol"] | "", "anycubic") == 0);
+      }
+    }
+    success = writeAnycubic ? writeAnycubicTag(params->payload, params->spoolId)
+                            : ntag2xx_WriteNDEF(params->payload);
     if (success)
     {
         Serial.println("NDEF-Message erfolgreich auf den Tag geschrieben");
