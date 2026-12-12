@@ -4,6 +4,14 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
+        "de": [],
+        "en": []
+      }
+    },
+    {
+      "version": "4.4.1",
+      "date": "2026-12-12",
+      "changes": {
         "de": [
           { "type": "fix", "text": "Anycubic-Tags: Der Hersteller wird jetzt vom Tag übernommen. Selbst beschriebene Tags (z. B. Sunlu) zeigen nicht mehr immer „Anycubic“ an." }
         ],
