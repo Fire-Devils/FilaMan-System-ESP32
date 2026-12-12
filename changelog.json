@@ -4,6 +4,14 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
+        "de": [],
+        "en": []
+      }
+    },
+    {
+      "version": "4.5.0",
+      "date": "2026-12-12",
+      "changes": {
         "de": [
           { "type": "feature", "text": "NFC-Tags können im Anycubic-Format (für die Anycubic ACE) beschrieben werden, inkl. FilaMan-Spulen-ID. Format in FilaMan unter Einstellungen → RFID wählen." }
         ],
