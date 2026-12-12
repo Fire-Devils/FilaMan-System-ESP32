@@ -206,8 +206,15 @@ static bool tryReadAnycubicTag(uint8_t* data, uint16_t dataSize, const String& u
     uint16_t diam = anycubicU16(ACPG(0x1e)), length = anycubicU16(ACPG(0x1e) + 2);
     uint16_t weight = anycubicU16(ACPG(0x1f));
 
+    // Brand: take the manufacturer from the tag. Empty or generic names ("AC", "Anycubic") map to "Anycubic".
+    String brandStr = String(manu);
+    brandStr.trim();
+    String brandKey = brandStr;
+    brandKey.toLowerCase();
+    String brand = (brandStr.length() == 0 || brandKey == "ac" || brandKey == "anycubic") ? String("Anycubic") : brandStr;
+
     Serial.printf("Detected Anycubic tag (v%d)\n", version);
-    Serial.printf("  UID: %s\n  SKU: %s\n  Manufacturer: %s\n  Material: %s\n  Color: #%s\n", uidString.c_str(), sku, manu, mat, colorHex);
+    Serial.printf("  UID: %s\n  SKU: %s\n  Brand: %s\n  Material: %s\n  Color: #%s\n", uidString.c_str(), sku, brand.c_str(), mat, colorHex);
     Serial.printf("  Nozzle: %u-%u C, Bed: %u-%u C, Diameter: %.2f mm, Length: %u m, Weight: %u g\n", nozMin, nozMax, bedMin, bedMax, diam / 100.0f, length, weight);
     Serial.println("  Pages 0x04..0x1f:");
     for (uint8_t pg = 4; pg <= LAST_PAGE; pg++) {
@@ -221,18 +228,19 @@ static bool tryReadAnycubicTag(uint8_t* data, uint16_t dataSize, const String& u
     rememberSpoolForLocation(activeSpoolId, activeTagUuid);
 
     JsonDocument doc;
-    doc["vendor"] = "Anycubic";
+    doc["vendor"] = brand;
     doc["type"] = mat;
     doc["color_hex"] = colorHex;
     doc["sku"] = sku;
-    doc["diameter"] = diam / 100.0;
-    doc["weight"] = weight;
-    doc["min_temp"] = nozMin;
-    doc["max_temp"] = nozMax;
-    doc["bed_min_temp"] = bedMin;
-    doc["bed_max_temp"] = bedMax;
+    // Self-written tags often leave these at 0: only send values that are set
+    if (diam > 0) doc["diameter"] = diam / 100.0;
+    if (weight > 0) doc["weight"] = weight;
+    if (nozMin > 0) doc["min_temp"] = nozMin;
+    if (nozMax > 0) doc["max_temp"] = nozMax;
+    if (bedMin > 0) doc["bed_min_temp"] = bedMin;
+    if (bedMax > 0) doc["bed_max_temp"] = bedMax;
     doc["protocol"] = "anycubic";
-    doc["brand"] = "Anycubic";
+    doc["brand"] = brand;
     doc["tag_uid"] = uidString;
     nfcJsonData = "";
     serializeJson(doc, nfcJsonData);

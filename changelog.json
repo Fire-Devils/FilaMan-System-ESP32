@@ -4,8 +4,12 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
-        "de": [],
-        "en": []
+        "de": [
+          { "type": "fix", "text": "Anycubic-Tags: Der Hersteller wird jetzt vom Tag übernommen. Selbst beschriebene Tags (z. B. Sunlu) zeigen nicht mehr immer „Anycubic“ an." }
+        ],
+        "en": [
+          { "type": "fix", "text": "Anycubic tags: the manufacturer is now taken from the tag. Self-written tags (e.g. Sunlu) no longer always show \"Anycubic\"." }
+        ]
       }
     },
     {
