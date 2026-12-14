@@ -97,17 +97,21 @@ When you scan a manufacturer NFC tag for the first time:
 
 ### Components (Affiliate Links)
 - **ESP32 Development Board:** Any ESP32 variant.
-[Amazon Link](https://amzn.to/3FHea6D)
+[Amazon Link](https://link.amazon/B002LWh97)
+- **ESP32-S3 DevKitC-1 (alternative):** Also supported.
+[Amazon Link](https://link.amazon/B0iyICbmY)
 - **HX711 5kg Load Cell Amplifier:** For weight measurement.
 [Amazon Link](https://amzn.to/4ja1KTe)
 - **OLED 0.96 Zoll I2C white/yellow Display:** 128x64 SSD1306.
-[Amazon Link](https://amzn.to/445aaa9)
+[Amazon Link](https://link.amazon/B09x8jlN9)
 - **PN532 NFC NXP RFID-Modul V3:** For NFC tag operations.
-[Amazon Link](https://amzn.eu/d/gy9vaBX)
+[Amazon Link](https://link.amazon/B0c9bx8Mk)
 - **NFC Tags NTAG213 NTAG215:** RFID Tag
 [Amazon Link](https://amzn.to/3E071xO)
 - **TTP223 Touch Sensor (optional):** For reTARE per Button/Touch
 [Amazon Link](https://amzn.to/4hTChMK)
+- **Buzzer Ø 12 mm (optional):** For audible feedback.
+[Amazon Link](https://link.amazon/B08YwVKWN)
 
 
 ### Pin Configuration
