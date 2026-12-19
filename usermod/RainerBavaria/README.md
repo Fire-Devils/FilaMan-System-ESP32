@@ -26,9 +26,14 @@ Alternative enclosure for the FilaMan scale, designed in Autodesk Fusion.
 ### Hardware
 
 Same electronics as the original FilaMan BOM. Additional hardware:
-- **4× M4 screws** – spool cradle and load cell, screwed in from below (choose the length to fit your load cell and spacer)
+- **4× M4 screws** – spool cradle and load cell, screwed in from below: 2× M4 × 25–30 mm and 2× M4 × 15–20 mm
 - **M3 screws + M3 heat-set inserts** – HX711 board and ESP32 (4 pcs minimum, 6 pcs recommended)
 - **Hot glue** – to fix the touch sensor from the inside
+
+### Limitations
+
+- The full **5 kg capacity is only available with a centered load** (spool placed in the middle of the cradle).
+- With an extremely off-center load, the cradle can touch the housing on one side from about **2 kg** – the reading is then wrong. Always place the spool in the middle.
 
 ### Printing
 
@@ -62,8 +67,10 @@ Alternatives Gehäuse für die FilaMan-Waage, konstruiert in Fusion. Nur das Geh
 - NFC-Leser in eigenem, senkrechtem Halter hinten; gewölbte Spulenauflage oben
 - Teile: Gehäuse, Waagschale, Distanzklotz, Stöpsel für das USB-Kabel-Loch (optional)
 - Gedruckt in PLA (andere Materialien wie PETG oder ASA sollten genauso funktionieren), keine besonderen Einstellungen – nur die Waagschale wird schräg gedruckt
-- Schrauben: 4× M4 für Waagschale und Wägezelle (von unten, Länge passend zu Wägezelle und Distanzklotz), M3 mit Einschmelzmuttern für HX711-Board und ESP32 (mind. 4, besser 6 Stück)
+- Schrauben: 4× M4 für Waagschale und Wägezelle (von unten): 2× 25–30 mm und 2× 15–20 mm, M3 mit Einschmelzmuttern für HX711-Board und ESP32 (mind. 4, besser 6 Stück)
 - Display und NFC-Leser sitzen in strenger Passung (Heißkleber optional), Touch-Sensor wird von innen mit Heißkleber fixiert
+
+**Wichtig:** Die vollen 5 kg gehen nur bei mittiger Beladung. Bei extrem einseitiger Last stößt die Waagschale ab etwa 2 kg einseitig ans Gehäuse – dann stimmt der Messwert nicht. Spule immer mittig aufsetzen.
 
 ## Changelog
 
