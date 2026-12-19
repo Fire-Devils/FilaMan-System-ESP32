@@ -3,7 +3,7 @@
 Alternative enclosure for the FilaMan scale, designed in Autodesk Fusion.
 **Only the housing changes** – electronics, wiring and firmware are 100 % original (ESP32, HX711 + 5 kg load cell, 0.96" OLED, PN532, touch sensor), so the original build guide and firmware work unchanged.
 
-![](./Images/Showcase_usermod_RainerBavaria.jpg)
+<img src="./Images/Showcase_usermod_RainerBavaria.jpg" width="400"> <img src="./Images/Front_Display_usermod_RainerBavaria.jpg" width="400">
 
 ---
 
@@ -52,6 +52,10 @@ Same electronics as the original FilaMan BOM. Additional hardware:
 5. Screw the load cell to the housing floor from below with 2× M4 × 15–20 mm. Put the spacer block on top and screw on the spool cradle from the top with 2× M4 × 25–30 mm.
 6. Optionally close the USB cable hole with the plug.
 7. Wire and flash everything according to the [original FilaMan documentation](https://github.com/ManuelW77/Filaman).
+
+### Inside
+
+<img src="./Images/Open_Housing_usermod_RainerBavaria.jpg" width="300"> <img src="./Images/Inside_usermod_RainerBavaria.jpg" width="300"> <img src="./Images/Inside_Top_usermod_RainerBavaria.jpg" width="400">
 
 ### Files
 
