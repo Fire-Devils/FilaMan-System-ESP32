@@ -59,7 +59,7 @@ Same electronics as the original FilaMan BOM. Additional hardware:
 
 ### Files
 
-- `CAD/` – STEP files (+ Fusion `.f3d`) for further editing
+- `CAD/` – complete assembly as STEP and as Fusion archive (`.f3z`) for further editing
 - `STL/` – printable parts
 - `Images/` – photos
 
