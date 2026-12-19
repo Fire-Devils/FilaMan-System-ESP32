@@ -26,7 +26,9 @@ Alternative enclosure for the FilaMan scale, designed in Autodesk Fusion.
 ### Hardware
 
 Same electronics as the original FilaMan BOM. Additional hardware:
-- **4× M4 screws** – spool cradle and load cell, screwed in from below: 2× M4 × 25–30 mm and 2× M4 × 15–20 mm
+- **4× M4 screws**
+  - 2× M4 × 25–30 mm – from the top through spool cradle and spacer block into the load cell
+  - 2× M4 × 15–20 mm – from below through the housing floor into the load cell
 - **M3 screws + M3 heat-set inserts** – HX711 board and ESP32 (4 pcs minimum, 6 pcs recommended)
 - **Hot glue** – to fix the touch sensor from the inside
 
@@ -47,7 +49,7 @@ Same electronics as the original FilaMan BOM. Additional hardware:
 2. Mount the HX711 board and the ESP32 with M3 screws.
 3. Press the display and the NFC reader into their openings – both are a tight fit (hot glue optional for extra safety).
 4. Fix the touch sensor from the inside behind the finger icon with hot glue.
-5. Mount the load cell from below with M4 screws, put the spacer block on top and screw on the spool cradle with M4 screws.
+5. Screw the load cell to the housing floor from below with 2× M4 × 15–20 mm. Put the spacer block on top and screw on the spool cradle from the top with 2× M4 × 25–30 mm.
 6. Optionally close the USB cable hole with the plug.
 7. Wire and flash everything according to the [original FilaMan documentation](https://github.com/ManuelW77/Filaman).
 
@@ -67,7 +69,7 @@ Alternatives Gehäuse für die FilaMan-Waage, konstruiert in Fusion. Nur das Geh
 - NFC-Leser in eigenem, senkrechtem Halter hinten; gewölbte Spulenauflage oben
 - Teile: Gehäuse, Waagschale, Distanzklotz, Stöpsel für das USB-Kabel-Loch (optional)
 - Gedruckt in PLA (andere Materialien wie PETG oder ASA sollten genauso funktionieren), keine besonderen Einstellungen – nur die Waagschale wird schräg gedruckt
-- Schrauben: 4× M4 für Waagschale und Wägezelle (von unten): 2× 25–30 mm und 2× 15–20 mm, M3 mit Einschmelzmuttern für HX711-Board und ESP32 (mind. 4, besser 6 Stück)
+- Schrauben: 4× M4 – 2× 25–30 mm von oben durch Waagschale und Distanzklotz in die Wägezelle, 2× 15–20 mm von unten durch den Gehäuseboden in die Wägezelle, M3 mit Einschmelzmuttern für HX711-Board und ESP32 (mind. 4, besser 6 Stück)
 - Display und NFC-Leser sitzen in strenger Passung (Heißkleber optional), Touch-Sensor wird von innen mit Heißkleber fixiert
 
 **Wichtig:** Die vollen 5 kg gehen nur bei mittiger Beladung. Bei extrem einseitiger Last stößt die Waagschale ab etwa 2 kg einseitig ans Gehäuse – dann stimmt der Messwert nicht. Spule immer mittig aufsetzen.
