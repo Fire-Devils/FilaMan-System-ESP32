@@ -55,6 +55,10 @@ Same electronics as the original FilaMan BOM. Additional hardware:
 
 ### Inside
 
+> **Note:** These photos show the first prototype with an earlier ESP32 mount, which was fixed with hot glue. The ESP32 mount has been changed in the final version – the ESP32 is now screwed in (M3 + heat-set inserts), **no hot glue needed**.
+>
+> **Hinweis:** Die Innenfotos zeigen noch den ersten Prototyp mit falscher ESP32-Halterung und Heißkleber. Die Halterung wurde in der finalen Version geändert – das ESP32 wird verschraubt, **Heißkleber ist dafür nicht mehr nötig**.
+
 <img src="./Images/Open_Housing_usermod_RainerBavaria.jpg" width="300"> <img src="./Images/Inside_usermod_RainerBavaria.jpg" width="300"> <img src="./Images/Inside_Top_usermod_RainerBavaria.jpg" width="400">
 
 ### Files
