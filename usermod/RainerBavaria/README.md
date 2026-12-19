@@ -1,7 +1,7 @@
 ## Modifications – alternative housing by RainerBavaria
 
 Alternative enclosure for the FilaMan scale, designed in Autodesk Fusion.
-**Only the housing changes** – electronics, wiring and firmware are 100 % original (ESP32, HX711 + 5 kg load cell, 0.96" OLED, PN532), so the original build guide and firmware work unchanged.
+**Only the housing changes** – electronics, wiring and firmware are 100 % original (ESP32, HX711 + 5 kg load cell, 0.96" OLED, PN532, touch sensor), so the original build guide and firmware work unchanged.
 
 ![](./Images/Showcase_usermod_RainerBavaria.jpg)
 
@@ -14,23 +14,37 @@ Alternative enclosure for the FilaMan scale, designed in Autodesk Fusion.
 - **NFC reader in its own upright holder** at the back – the spool stands right in front of it.
 - **Curved spool cradle** on top – the spool sits centered and does not roll off.
 
-### Parts used
+### Printed parts
 
-Same as the original FilaMan BOM. Additional hardware:
-- _TODO: screws, e.g. 4× M3×8_
-- _TODO: heat-set inserts, if any_
+| File | Part | Note |
+|---|---|---|
+| `Housing_usermod_RainerBavaria.stl` | Housing incl. NFC holder | |
+| `ScaleTop_usermod_RainerBavaria.stl` | Curved spool cradle | print tilted (see below) |
+| `Spacer_usermod_RainerBavaria.stl` | Spacer block between load cell and cradle | |
+| `USB-Plug_usermod_RainerBavaria.stl` | Plug for the USB cable hole | optional |
+
+### Hardware
+
+Same electronics as the original FilaMan BOM. Additional hardware:
+- **M4 screws** – spool cradle and load cell, screwed in from below
+- **M3 screws + M3 heat-set inserts** – HX711 board and ESP32 (4 pcs minimum, 6 pcs recommended)
+- **Hot glue** – to fix the touch sensor from the inside
 
 ### Printing
 
 - Material: PLA (printed and tested). Other materials like PETG or ASA should work just as well.
-- Layer height: _TODO_ · Walls: _TODO_ · Infill: _TODO_
-- Supports: _TODO_
+- No special settings needed – standard profile is fine.
+- **Exception: the spool cradle (ScaleTop) is printed tilted.**
 
 ### Assembly
 
-1. _TODO: mount load cell …_
-2. _TODO: insert electronics …_
-3. Wire and flash everything according to the [original FilaMan documentation](https://github.com/ManuelW77/Filaman).
+1. Melt the M3 heat-set inserts into the housing.
+2. Mount the HX711 board and the ESP32 with M3 screws.
+3. Press the display and the NFC reader into their openings – both are a tight fit (hot glue optional for extra safety).
+4. Fix the touch sensor from the inside behind the finger icon with hot glue.
+5. Mount the load cell from below with M4 screws, put the spacer block on top and screw on the spool cradle with M4 screws.
+6. Optionally close the USB cable hole with the plug.
+7. Wire and flash everything according to the [original FilaMan documentation](https://github.com/ManuelW77/Filaman).
 
 ### Files
 
@@ -44,12 +58,14 @@ Same as the original FilaMan BOM. Additional hardware:
 
 Alternatives Gehäuse für die FilaMan-Waage, konstruiert in Fusion. Nur das Gehäuse ist neu – Elektronik und Firmware bleiben original.
 
-- **Weniger Platzbedarf** als das Original-Gehäuse
-- **Display besser lesbar**
+- **Weniger Platzbedarf** als das Original-Gehäuse, **Display besser lesbar**
 - NFC-Leser in eigenem, senkrechtem Halter hinten; gewölbte Spulenauflage oben
-- Gedruckt in PLA – andere Materialien wie PETG oder ASA sollten genauso funktionieren
+- Teile: Gehäuse, Waagschale, Distanzklotz, Stöpsel für das USB-Kabel-Loch (optional)
+- Gedruckt in PLA (andere Materialien wie PETG oder ASA sollten genauso funktionieren), keine besonderen Einstellungen – nur die Waagschale wird schräg gedruckt
+- Schrauben: M4 für Waagschale und Wägezelle (von unten), M3 mit Einschmelzmuttern für HX711-Board und ESP32 (mind. 4, besser 6 Stück)
+- Display und NFC-Leser sitzen in strenger Passung (Heißkleber optional), Touch-Sensor wird von innen mit Heißkleber fixiert
 
 ## Changelog
 
-### Version 1.0 – _TODO date_
+### Version 1.0 – 2026-12-19
 - Initial release.
