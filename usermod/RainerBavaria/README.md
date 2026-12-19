@@ -9,8 +9,10 @@ Alternative enclosure for the FilaMan scale, designed in Autodesk Fusion.
 
 ### What's different?
 
-- _TODO: e.g. more compact, better cable routing, display angle, spool support …_
-- _TODO_
+- **Smaller footprint** – takes up less space on the desk or shelf than the original housing.
+- **Better readable display** – the 0.96" OLED sits in a front window and is easier to read.
+- **NFC reader in its own upright holder** at the back – the spool stands right in front of it.
+- **Curved spool cradle** on top – the spool sits centered and does not roll off.
 
 ### Parts used
 
@@ -20,7 +22,7 @@ Same as the original FilaMan BOM. Additional hardware:
 
 ### Printing
 
-- Material: _TODO (PLA / PETG / ASA)_
+- Material: PLA (printed and tested). Other materials like PETG or ASA should work just as well.
 - Layer height: _TODO_ · Walls: _TODO_ · Infill: _TODO_
 - Supports: _TODO_
 
@@ -41,6 +43,11 @@ Same as the original FilaMan BOM. Additional hardware:
 ## Deutsch (kurz)
 
 Alternatives Gehäuse für die FilaMan-Waage, konstruiert in Fusion. Nur das Gehäuse ist neu – Elektronik und Firmware bleiben original.
+
+- **Weniger Platzbedarf** als das Original-Gehäuse
+- **Display besser lesbar**
+- NFC-Leser in eigenem, senkrechtem Halter hinten; gewölbte Spulenauflage oben
+- Gedruckt in PLA – andere Materialien wie PETG oder ASA sollten genauso funktionieren
 
 ## Changelog
 
