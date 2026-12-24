@@ -8,7 +8,26 @@ The system integrates seamlessly with the [FilaMan-System](https://github.com/Fi
 
 **NEW since 3.3.1:** A reduced version w/o scale is also available. Details can be found in [NFC-only mode](docs/NFC-only_mode_en.md).
 
-![Scale](./img/scale_trans.png)
+![FilaMan Smart Scale v2](./img/scale_v2.png)
+
+## NEW: FilaMan Smart Scale v2
+
+The scale has a completely new 3D-printed enclosure. The model has its own repository:
+
+- **Build page with pictures, parts, printing and assembly:** [filaman.app/scale.html](https://www.filaman.app/scale.html)
+- **3D files and CAD model:** [FilaMan-Scale-Model](https://github.com/Fire-Devils/FilaMan-Scale-Model) (print files in [`export/`](https://github.com/Fire-Devils/FilaMan-Scale-Model/tree/main/export))
+- **Step-by-step build guide:** [BUILD_GUIDE.md](https://github.com/Fire-Devils/FilaMan-Scale-Model/blob/main/BUILD_GUIDE.md)
+
+What is new:
+- Load cell and HX711 sit in a shielded chamber at the rear, away from ESP32, NFC reader and display.
+- The NFC symbol on the 200 mm plate sits directly above the PN532.
+- The OLED sits in a tilting roller at the plate edge.
+- Fits the ESP32 DevKit and the ESP32-S3 DevKitC-1, with optional touch tare and buzzer.
+- Every part fits a 220 x 220 mm print bed.
+
+![Inside of the scale v2](./img/scale_v2_inside.png)
+
+This firmware runs on both the new and the previous scale. The files of the previous enclosure (v1) are still in [`_3D Print Files`](./_3D%20Print%20Files/).
 
 
 More Images can be found in the [img Folder](/img/)
@@ -96,18 +115,24 @@ When you scan a manufacturer NFC tag for the first time:
 ## Hardware Requirements
 
 ### Components (Affiliate Links)
+Screws, heat-set inserts and other small parts for the scale v2 are listed in the [build guide](https://github.com/Fire-Devils/FilaMan-Scale-Model/blob/main/BUILD_GUIDE.md#1-parts-list).
+
 - **ESP32 Development Board:** Any ESP32 variant.
-[Amazon Link](https://amzn.to/3FHea6D)
-- **HX711 5kg Load Cell Amplifier:** For weight measurement.
+[Amazon Link](https://link.amazon/B002LWh97)
+- **ESP32-S3 DevKitC-1 (alternative):** Also supported.
+[Amazon Link](https://link.amazon/B0iyICbmY)
+- **5 kg Load Cell with HX711 Amplifier:** For weight measurement. The scale v2 needs a beam of 80 x 12.7 x 12.7 mm.
 [Amazon Link](https://amzn.to/4ja1KTe)
 - **OLED 0.96 Zoll I2C white/yellow Display:** 128x64 SSD1306.
-[Amazon Link](https://amzn.to/445aaa9)
+[Amazon Link](https://link.amazon/B09x8jlN9)
 - **PN532 NFC NXP RFID-Modul V3:** For NFC tag operations.
-[Amazon Link](https://amzn.eu/d/gy9vaBX)
+[Amazon Link](https://link.amazon/B0c9bx8Mk)
 - **NFC Tags NTAG213 NTAG215:** RFID Tag
 [Amazon Link](https://amzn.to/3E071xO)
 - **TTP223 Touch Sensor (optional):** For reTARE per Button/Touch
 [Amazon Link](https://amzn.to/4hTChMK)
+- **Buzzer Ø 12 mm (optional):** For audible feedback.
+[Amazon Link](https://link.amazon/B08YwVKWN)
 
 
 ### Pin Configuration
@@ -130,10 +155,13 @@ The I2C pins are the Arduino defaults for each chip and are not set explicitly i
 **!! Make sure that the DIP switches on the PN532 are set to I2C**
 **Use the 3V pin from the ESP for the touch sensor**
 
-![Wiring](./img/Schaltplan.png)
+**ESP32 DevKit:**
 
-![myWiring](./img/IMG_2589.jpeg)
-![myWiring](./img/IMG_2590.jpeg)
+![Wiring ESP32](./img/wiring_esp32.png)
+
+**ESP32-S3 DevKitC-1:**
+
+![Wiring ESP32-S3](./img/wiring_esp32s3.png)
 
 *The load cell is connected to most HX711 modules as follows:
 E+ red
@@ -228,6 +256,8 @@ Registered devices fetch firmware updates directly from the FilaMan server, no c
 ## Documentation
 
 ### Relevant Links
+- [FilaMan Smart Scale v2: build page](https://www.filaman.app/scale.html)
+- [FilaMan-Scale-Model: 3D files and build guide](https://github.com/Fire-Devils/FilaMan-Scale-Model)
 - [FilaMan-System](https://github.com/Fire-Devils/filaman-system)
 - [PlatformIO Documentation](https://docs.platformio.org/)
 
@@ -237,7 +267,9 @@ Registered devices fetch firmware updates directly from the FilaMan server, no c
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE.txt) file for details.
+
+The enclosure model of the scale v2 has a different license: [CC BY-NC-SA 4.0](https://github.com/Fire-Devils/FilaMan-Scale-Model/blob/main/LICENSE), non-commercial use only.
 
 ## Materials
 

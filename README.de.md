@@ -8,7 +8,26 @@ Das System integriert sich nahtlos in das [FilaMan-System](https://github.com/Fi
 
 **NEU ab 3.3.1:** Eine abgespeckte Version ohne Waage ist ebenfalls möglich. Details finden sich unter [NFC-only Modus](docs/NFC-only_mode_de.md).
 
-![Waage](./img/scale_trans.png)
+![FilaMan Smart Scale v2](./img/scale_v2.png)
+
+## NEU: FilaMan Smart Scale v2
+
+Die Waage hat ein komplett neues Gehäuse aus dem 3D-Drucker. Das Modell liegt in einem eigenen Repository:
+
+- **Bauseite mit Bildern, Teilen, Druck und Aufbau:** [filaman.app/scale.de.html](https://www.filaman.app/scale.de.html)
+- **3D-Dateien und CAD-Modell:** [FilaMan-Scale-Model](https://github.com/Fire-Devils/FilaMan-Scale-Model) (Druckdateien in [`export/`](https://github.com/Fire-Devils/FilaMan-Scale-Model/tree/main/export))
+- **Schritt-für-Schritt-Bauanleitung:** [BAUANLEITUNG.md](https://github.com/Fire-Devils/FilaMan-Scale-Model/blob/main/BAUANLEITUNG.md)
+
+Das ist neu:
+- Wägezelle und HX711 sitzen hinten in einer abgeschirmten Kammer, getrennt von ESP32, NFC-Leser und Display.
+- Das NFC-Symbol auf dem 200-mm-Teller liegt direkt über dem PN532.
+- Das OLED sitzt in einer kippbaren Walze am Tellerrand.
+- Passend für ESP32 DevKit und ESP32-S3 DevKitC-1, optional mit Touch-Tara und Summer.
+- Jedes Teil passt auf ein Druckbett mit 220 x 220 mm.
+
+![Innenansicht der Waage v2](./img/scale_v2_inside.png)
+
+Diese Firmware läuft auf der neuen und auf der bisherigen Waage. Die Dateien des bisherigen Gehäuses (v1) liegen weiterhin unter [`_3D Print Files`](./_3D%20Print%20Files/).
 
 
 Weitere Bilder finden Sie im [img Ordner](/img/)
@@ -96,18 +115,24 @@ Wenn Sie einen Hersteller-NFC-Tag zum ersten Mal scannen:
 ## Hardware-Anforderungen
 
 ### Komponenten (Affiliate-Links)
+Schrauben, Einschmelzmuttern und weitere Kleinteile für die Waage v2 stehen in der [Bauanleitung](https://github.com/Fire-Devils/FilaMan-Scale-Model/blob/main/BAUANLEITUNG.md).
+
 - **ESP32 Development Board:** Jede ESP32-Variante.
-[Amazon Link](https://amzn.to/3FHea6D)
-- **HX711 5kg Wägezellenverstärker:** Für die Gewichtsmessung.
+[Amazon Link](https://link.amazon/B002LWh97)
+- **ESP32-S3 DevKitC-1 (Alternative):** Wird ebenfalls unterstützt.
+[Amazon Link](https://link.amazon/B0iyICbmY)
+- **5-kg-Wägezelle mit HX711-Verstärker:** Für die Gewichtsmessung. Die Waage v2 braucht einen Balken mit 80 x 12,7 x 12,7 mm.
 [Amazon Link](https://amzn.to/4ja1KTe)
 - **OLED 0,96 Zoll I2C weiß/gelbes Display:** 128x64 SSD1306.
-[Amazon Link](https://amzn.to/445aaa9)
+[Amazon Link](https://link.amazon/B09x8jlN9)
 - **PN532 NFC NXP RFID-Modul V3:** Für NFC-Tag-Operationen.
-[Amazon Link](https://amzn.eu/d/gy9vaBX)
+[Amazon Link](https://link.amazon/B0c9bx8Mk)
 - **NFC-Tags NTAG213 NTAG215:** RFID-Tag.
 [Amazon Link](https://amzn.to/3E071xO)
 - **TTP223 Touch-Sensor (optional):** Für TARA per Knopfdruck/Berührung.
 [Amazon Link](https://amzn.to/4hTChMK)
+- **Summer Ø 12 mm (optional):** Für akustische Rückmeldung.
+[Amazon Link](https://link.amazon/B08YwVKWN)
 
 
 ### Pin-Konfiguration
@@ -130,10 +155,13 @@ Die I2C-Pins sind die Arduino-Standardwerte des jeweiligen Chips und werden im C
 **!! Stellen Sie sicher, dass die DIP-Schalter am PN532 auf I2C eingestellt sind.**
 **Verwenden Sie den 3V-Pin des ESP für den Touch-Sensor.**
 
-![Verkabelung](./img/Schaltplan.png)
+**ESP32 DevKit:**
 
-![meineVerkabelung](./img/IMG_2589.jpeg)
-![meineVerkabelung](./img/IMG_2590.jpeg)
+![Verkabelung ESP32](./img/wiring_esp32.png)
+
+**ESP32-S3 DevKitC-1:**
+
+![Verkabelung ESP32-S3](./img/wiring_esp32s3.png)
 
 *Die Wägezelle wird an die meisten HX711-Module wie folgt angeschlossen:
 E+ rot
@@ -228,6 +256,8 @@ Am FilaMan-Server registrierte Geräte holen Firmware-Updates direkt vom Server,
 ## Dokumentation
 
 ### Relevante Links
+- [FilaMan Smart Scale v2: Bauseite](https://www.filaman.app/scale.de.html)
+- [FilaMan-Scale-Model: 3D-Dateien und Bauanleitung](https://github.com/Fire-Devils/FilaMan-Scale-Model)
 - [FilaMan-System](https://github.com/Fire-Devils/filaman-system)
 - [PlatformIO Dokumentation](https://docs.platformio.org/)
 
@@ -237,7 +267,9 @@ Am FilaMan-Server registrierte Geräte holen Firmware-Updates direkt vom Server,
 
 ## Lizenz
 
-Dieses Projekt steht unter der MIT-Lizenz. Weitere Informationen finden Sie in der Datei [LICENSE](LICENSE).
+Dieses Projekt steht unter der MIT-Lizenz. Weitere Informationen finden Sie in der Datei [LICENSE](LICENSE.txt).
+
+Für das Gehäusemodell der Waage v2 gilt eine andere Lizenz: [CC BY-NC-SA 4.0](https://github.com/Fire-Devils/FilaMan-Scale-Model/blob/main/LICENSE), nur nicht kommerzielle Nutzung.
 
 ## Materialien
 
