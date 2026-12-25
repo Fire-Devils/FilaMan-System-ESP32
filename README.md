@@ -152,6 +152,8 @@ The I2C pins are the Arduino defaults for each chip and are not set explicitly i
 
 **!! ESP32-S3: do not use GPIO19/GPIO20 for the HX711.** These are the native USB data lines (D-/D+) and are wired to the "USB" connector on the DevKitC-1, which makes the HX711 detection unreliable.
 
+**!! ESP32-S3 clones: measure the 5V pin before connecting anything.** On some boards the pin ("5V" or "5Vin") is only an input as shipped and carries only about 2 V instead of roughly 5 V when powered over USB. In that case unplug USB, bridge the "IN-OUT" solder pads on the board with solder and measure again. After that, never connect USB and an external 5 V supply at the same time.
+
 **!! Make sure that the DIP switches on the PN532 are set to I2C**
 **Use the 3V pin from the ESP for the touch sensor**
 
