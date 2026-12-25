@@ -4,6 +4,14 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
+        "de": [],
+        "en": []
+      }
+    },
+    {
+      "version": "4.5.1",
+      "date": "2026-12-25",
+      "changes": {
         "de": [
           { "type": "fix", "text": "Ist die Waage nicht mit FilaMan verbunden, zeigt sie ihre IP-Adresse nach dem Start gut sichtbar an. Bisher wurde sie z. B. vom Hinweis „nicht kalibriert“ sofort überschrieben." },
           { "type": "fix", "text": "ESP32-S3: GPIO3 kann jetzt für den Summer ausgewählt werden." }
