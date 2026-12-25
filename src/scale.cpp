@@ -339,12 +339,12 @@ void scale_loop(void * parameter) {
         if ((scaleTareRequest == true || (autoTare && scale_tare_counter >= 20)) && !nfcNoisePhase())
         {
           Serial.println("Re-Tare scale");
-          oledDisplayText(tr(STR_TARE_SCALE));
+          if (oledCanUpdate(DISPLAY_PRIORITY_STATUS)) oledDisplayText(tr(STR_TARE_SCALE));
           vTaskDelay(pdMS_TO_TICKS(1000));
           tareWithMedian();
           resetWeightFilter(); // Reset filter after manual tare
           vTaskDelay(pdMS_TO_TICKS(1000));
-          oledShowWeight(0);
+          if (oledCanUpdate(DISPLAY_PRIORITY_STATUS)) oledShowWeight(0);
           scaleTareRequest = false;
           scale_tare_counter = 0;
           weight = 0; // Reset global weight variable after tare

@@ -149,14 +149,24 @@ void loop() {
   unsigned long currentMillis = millis();
 
   // Handle connection errors (not registered or not connected)
+  // Direkt nach dem Start sofort und laenger zeigen: ohne FilaMan ist die IP der einzige Weg zur Weboberflaeche.
+  static bool ipShownOnce = false;
+  const unsigned long connErrorDuration = ipShownOnce ? 3000 : 8000;
+  if (lastConnErrorShowTime == 0 && !filamanRegistered) {
+      lastConnErrorShowTime = currentMillis - connErrorShowInterval;
+  }
   if (intervalElapsed(currentMillis, lastConnErrorShowTime, connErrorShowInterval)) {
-      if (!filamanRegistered && oledCanUpdate(DISPLAY_PRIORITY_WARNING)) {
+      if (WiFi.status() != WL_CONNECTED) {
+          // Ohne WLAN gibt es keine IP; die Meldung dazu kommt aus checkWiFiConnection()
+      } else if (!filamanRegistered && oledCanUpdate(DISPLAY_PRIORITY_WARNING)) {
           oledShowConnectionError(tr(STR_NOT_REGISTERED), WiFi.localIP().toString());
-          oledSetPriority(DISPLAY_PRIORITY_WARNING, 3000);
+          oledSetPriority(DISPLAY_PRIORITY_WARNING, connErrorDuration);
+          ipShownOnce = true;
           mainTaskWasPaused = true;
       } else if (!filamanConnected && oledCanUpdate(DISPLAY_PRIORITY_WARNING)) {
           oledShowConnectionError(tr(STR_API_CONN_LOST), WiFi.localIP().toString());
-          oledSetPriority(DISPLAY_PRIORITY_WARNING, 3000);
+          oledSetPriority(DISPLAY_PRIORITY_WARNING, connErrorDuration);
+          ipShownOnce = true;
           mainTaskWasPaused = true;
       } else if ( !scaleConnected ){
           // everything fine again: without scale manual clearing of the error msg is needed
@@ -243,6 +253,7 @@ void loop() {
             mainTaskWasPaused = true;
           }
         } else {
+          oledClearPriority(); // Tara-Meldung sofort zeigen, auch waehrend der IP-Anzeige
           scaleTareRequest = true;
         }
       }
@@ -280,7 +291,7 @@ void loop() {
   if (scaleConnected && !scaleCalibrated)
   {
     // Do not show the warning if the calibratin process is onging
-    if(!scaleCalibrationActive){
+    if(!scaleCalibrationActive && oledCanUpdate(DISPLAY_PRIORITY_STATUS)){
       oledDisplayText(tr(STR_SCALE_NOT_CALIBRATED));
       vTaskDelay(pdMS_TO_TICKS(1000));
     }
@@ -293,7 +304,7 @@ void loop() {
   if (scaleErrorNow) {
     weightCounterToApi = 0;
     weightSend = 0;
-    if (pauseMainTask == 0 && intervalElapsed(currentMillis, lastScaleErrorShow, 2000)) {
+    if (pauseMainTask == 0 && oledCanUpdate(DISPLAY_PRIORITY_STATUS) && intervalElapsed(currentMillis, lastScaleErrorShow, 2000)) {
       oledDisplayText(tr(STR_HX711_NOT_FOUND));
     }
   } else if (lastScaleError) {

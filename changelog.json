@@ -4,8 +4,12 @@
       "version": "UNRELEASED",
       "date": "",
       "changes": {
-        "de": [],
-        "en": []
+        "de": [
+          { "type": "fix", "text": "Ist die Waage nicht mit FilaMan verbunden, zeigt sie ihre IP-Adresse nach dem Start gut sichtbar an. Bisher wurde sie z. B. vom Hinweis „nicht kalibriert“ sofort überschrieben." }
+        ],
+        "en": [
+          { "type": "fix", "text": "If the scale is not connected to FilaMan, it now clearly shows its IP address after startup. Previously messages such as \"not calibrated\" overwrote it immediately." }
+        ]
       }
     },
     {
