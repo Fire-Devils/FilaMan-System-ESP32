@@ -5,10 +5,12 @@
       "date": "",
       "changes": {
         "de": [
-          { "type": "fix", "text": "Ist die Waage nicht mit FilaMan verbunden, zeigt sie ihre IP-Adresse nach dem Start gut sichtbar an. Bisher wurde sie z. B. vom Hinweis „nicht kalibriert“ sofort überschrieben." }
+          { "type": "fix", "text": "Ist die Waage nicht mit FilaMan verbunden, zeigt sie ihre IP-Adresse nach dem Start gut sichtbar an. Bisher wurde sie z. B. vom Hinweis „nicht kalibriert“ sofort überschrieben." },
+          { "type": "fix", "text": "ESP32-S3: GPIO3 kann jetzt für den Summer ausgewählt werden." }
         ],
         "en": [
-          { "type": "fix", "text": "If the scale is not connected to FilaMan, it now clearly shows its IP address after startup. Previously messages such as \"not calibrated\" overwrote it immediately." }
+          { "type": "fix", "text": "If the scale is not connected to FilaMan, it now clearly shows its IP address after startup. Previously messages such as \"not calibrated\" overwrote it immediately." },
+          { "type": "fix", "text": "ESP32-S3: GPIO3 can now be selected for the buzzer." }
         ]
       }
     },

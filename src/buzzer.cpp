@@ -12,7 +12,9 @@
 // Whitelist: freie, nutzbare Pins. Ausgeschlossen: Strapping, Flash/PSRAM, reine Eingaenge,
 // UART0, USB (S3), I2C (Display/PN532). Zusaetzlich wird gegen die Konstanten in config.cpp gefiltert.
 #if CONFIG_IDF_TARGET_ESP32S3
-static const int8_t PIN_CANDIDATES[] = {1, 2, 4, 10, 11, 12, 13, 14, 17, 18, 21, 38, 39, 40, 41, 42, 47};
+// GPIO3 ist zwar ein Strapping-Pin, waehlt aber nur die JTAG-Quelle und das nur bei gebrannter
+// eFuse STRAP_JTAG_SEL. Auf den Boot-Modus hat er keinen Einfluss, daher erlaubt.
+static const int8_t PIN_CANDIDATES[] = {1, 2, 3, 4, 10, 11, 12, 13, 14, 17, 18, 21, 38, 39, 40, 41, 42, 47};
 #define I2C_SDA_PIN 8
 #define I2C_SCL_PIN 9
 #else
