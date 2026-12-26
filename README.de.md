@@ -19,7 +19,7 @@ Die Waage hat ein komplett neues Gehäuse aus dem 3D-Drucker. Das Modell liegt i
 - **Schritt-für-Schritt-Bauanleitung:** [BAUANLEITUNG.md](https://github.com/Fire-Devils/FilaMan-Scale-Model/blob/main/BAUANLEITUNG.md)
 
 Das ist neu:
-- Wägezelle und HX711 sitzen hinten in einer abgeschirmten Kammer, getrennt von ESP32, NFC-Leser und Display.
+- Wägezelle und HX711 sitzen hinten in einer eigenen Kammer, getrennt von ESP32, NFC-Leser und Display. Bei Bedarf kann sie auch abgeschirmt werden.
 - Das NFC-Symbol auf dem 200-mm-Teller liegt direkt über dem PN532.
 - Das OLED sitzt in einer kippbaren Walze am Tellerrand.
 - Passend für ESP32 DevKit und ESP32-S3 DevKitC-1, optional mit Touch-Tara und Summer.

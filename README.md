@@ -19,7 +19,7 @@ The scale has a completely new 3D-printed enclosure. The model has its own repos
 - **Step-by-step build guide:** [BUILD_GUIDE.md](https://github.com/Fire-Devils/FilaMan-Scale-Model/blob/main/BUILD_GUIDE.md)
 
 What is new:
-- Load cell and HX711 sit in a shielded chamber at the rear, away from ESP32, NFC reader and display.
+- Load cell and HX711 sit in a separate chamber at the rear, away from ESP32, NFC reader and display. It can also be shielded if needed.
 - The NFC symbol on the 200 mm plate sits directly above the PN532.
 - The OLED sits in a tilting roller at the plate edge.
 - Fits the ESP32 DevKit and the ESP32-S3 DevKitC-1, with optional touch tare and buzzer.
